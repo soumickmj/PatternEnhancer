@@ -97,7 +97,7 @@ Training in a container, the browser interface, patient data, Docker and all set
 
 ## Install it in Python
 
-Python 3.11 or later, and PyTorch 2.7.1 or later, on Linux. In a new environment:
+Python 3.11 or later, and PyTorch 2.7.1 to 2.15, on Linux. In a new environment:
 
 ```bash
 pip install patternenhancer

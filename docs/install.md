@@ -1,6 +1,6 @@
 # Install
 
-Requirements: Python 3.11 or later, PyTorch 2.7.1 or later. A GPU is optional for the small examples and needed for real
+Requirements: Python 3.11 or later, PyTorch 2.7.1 to 2.15 (2.16 does not work yet: `torchkbnufft` uses a function that it removed). A GPU is optional for the small examples and needed for real
 training. The cone-beam operator needs a CUDA GPU.
 
 ## From PyPI

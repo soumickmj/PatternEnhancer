@@ -23,7 +23,7 @@ jobs:
           enable-cache: true
       - run: uv venv --python 3.12
       # the CPU wheels of torch keep the runner's disk usage small; the extra index serves torch only, the rest comes from PyPI
-      - run: uv pip install --index-url https://download.pytorch.org/whl/cpu torch torchvision
+      - run: uv pip install --index-url https://download.pytorch.org/whl/cpu "torch<2.16" torchvision
       - run: uv pip install -e ".[dev,gui,raw,xai]"
       - run: uv run --no-sync python -m pytest -q -m "not gpu and not legacy and not slow"
 
@@ -34,7 +34,7 @@ jobs:
       - uses: astral-sh/setup-uv@d4b2f3b6ecc6e67c4457f6d3e41ec42d3d0fcb86 # v5
       - run: uv build --wheel
       - run: uv venv --python 3.12 /tmp/wheel-check
-      - run: uv pip install --python /tmp/wheel-check/bin/python --index-url https://download.pytorch.org/whl/cpu torch torchvision
+      - run: uv pip install --python /tmp/wheel-check/bin/python --index-url https://download.pytorch.org/whl/cpu "torch<2.16" torchvision
       - run: uv pip install --python /tmp/wheel-check/bin/python dist/*.whl
       # from another directory, so that the source tree cannot be what gets imported
       - run: cd /tmp && /tmp/wheel-check/bin/python -c "import patternenhancer, patternenhancer.Bridge.cli, patternenhancer.Shuttlebay.launch; print(patternenhancer.__version__)"
