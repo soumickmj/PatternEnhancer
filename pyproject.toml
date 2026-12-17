@@ -1,0 +1,99 @@
+[build-system]
+requires = ["hatchling", "hatch-fancy-pypi-readme"]
+build-backend = "hatchling.build"
+
+[project]
+name = "patternenhancer"
+dynamic = ["version", "readme"]
+description = "Unified undersampled reconstruction and super-resolution for MRI and CT"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [{ name = "Soumick Chatterjee" }]
+keywords = ["MRI", "CT", "image reconstruction", "super-resolution", "undersampling", "compressed sensing", "deep learning"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Medical Science Apps.",
+  "Topic :: Scientific/Engineering :: Image Processing",
+]
+dependencies = [
+  "torch>=2.7.1",
+  "lightning>=2.6,<2.7",
+  "jsonargparse[signatures]",
+  "deepinv==0.5.0",            # API churns: only Engineering/physics may import it
+  "pytorch-complex==0.2.1",    # exact ports of the complex-valued models
+  "torchkbnufft",
+  "torchio>=1.2,<1.3",
+  "peft>=0.22,<0.23",
+  "h5py", "nibabel", "pydicom>=3", "highdicom",
+  "numpy", "scipy", "scikit-image", "pandas", "pyyaml",
+  "safetensors", "huggingface_hub", "pytorch-msssim", "matplotlib", "tensorboard",
+]
+
+[project.urls]
+Homepage = "https://github.com/soumickmj/PatternEnhancer"
+Documentation = "https://patternenhancer.readthedocs.io"
+Containers = "https://huggingface.co/soumickmj/PatternEnhancer-containers"
+Changelog = "https://github.com/soumickmj/PatternEnhancer/blob/master/CHANGELOG.md"
+
+[project.optional-dependencies]
+gui = ["gradio>=6"]
+cone = ["astra-toolbox>=2.5"]  # GPLv3, never imported unless a cone-beam operator is built
+raw = ["ismrmrd"]
+xai = ["captum"]
+dev = ["pytest", "ruff"]
+docs = ["mkdocs-material"]
+
+[project.scripts]
+patternenhancer = "patternenhancer.Bridge.cli:main"
+
+[tool.hatch.metadata.hooks.fancy-pypi-readme]
+content-type = "text/markdown"
+fragments = [{ path = "README.md" }]
+substitutions = [  # PyPI does not know the files of the repository
+  { pattern = '\]\((?!https?:|#)([^)]+)\)', replacement = '](https://github.com/soumickmj/PatternEnhancer/blob/master/\1)' },
+]
+
+[tool.hatch.version]
+path = "src/patternenhancer/__init__.py"
+
+[tool.hatch.build]
+dev-mode-dirs = ["src"]  # not the root: Bridge, utils, ... must only be importable as patternenhancer.*
+
+[tool.hatch.build.targets.wheel]
+only-include = ["src/patternenhancer", "Bridge", "Engineering", "executors", "Cargo", "TenForward", "Shuttlebay", "Viewscreen", "Transporter", "utils"]
+
+[tool.hatch.build.targets.wheel.sources]
+"src/patternenhancer" = "patternenhancer"
+"Bridge" = "patternenhancer/Bridge"
+"Engineering" = "patternenhancer/Engineering"
+"executors" = "patternenhancer/executors"
+"Cargo" = "patternenhancer/Cargo"
+"TenForward" = "patternenhancer/TenForward"
+"Shuttlebay" = "patternenhancer/Shuttlebay"
+"Viewscreen" = "patternenhancer/Viewscreen"
+"Transporter" = "patternenhancer/Transporter"
+"utils" = "patternenhancer/utils"
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "B"]
+ignore = ["B905"]
+
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["gpu: needs a CUDA device", "legacy: needs the legacy repositories (PATTERNENHANCER_LEGACY)", "slow: more than about 20 s"]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["patternenhancer"]

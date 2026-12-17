@@ -1,0 +1,11 @@
+# Stage A: Reconstruct Anything Model, on coronal and sagittal slices. `pretrained: true` downloads the weights; on an
+# offline machine give the file instead. The weights are BSD-3-Clause.
+recipe:
+  status: experimental
+  base: pcct-unet3d.yaml
+  paper: arXiv 2503.08915
+  setting: {modality: ct, task: sr, dim: 3d, sampling: image, pattern: slice-thickening, domain: image, dtype: real,
+            coils: single, params: {slice_fwhm: 1.6, slice_increment: 1.6}}
+model:
+  arch: ram
+  arch_args: {pretrained: true, noise_hu: 20, window_hu: 4095}

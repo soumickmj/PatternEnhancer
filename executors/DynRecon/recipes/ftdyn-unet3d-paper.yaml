@@ -1,0 +1,36 @@
+# FTDyn main training (Sarasaen, Chatterjee et al., Artif Intell Med 2021): 3D U-Net, abdominal CHAOS T1-dual volumes, 6.25 % of k-space
+# (the centre 25 % of each in-plane axis, cropped without zero padding), the low-resolution volume trilinearly interpolated to the grid
+# of the original, 24^3 patches, Adam 1e-4, 200 epochs. The weight on the Hub is this model (setting and card as here). Subject-specific
+# fine-tuning is ftdyn-subject-finetune.
+# The inputs are the paper's own precomputed low-resolution volumes with the file names of the originals (centre of k-space cropped in plane, trilinearly interpolated back to their grid). `patternenhancer
+# simulate` writes HDF5 samples for the `measurements` dataset, not such folders. To simulate on the fly instead, set `data.train.type=patches`
+# and `data.train.root=<the originals>` (same for val, no `input`): the `physics` block, sized to one patch, then degrades each patch as an
+# image of its own, which is not what the paper did to the whole volume.
+# Set --data.train.input=... --data.train.gt=... (the same for val; the split was 70:30 of 80 volumes, give it with split_csv).
+# Other fractions of the paper: --model.physics.fraction=0.1 or 0.25 with --recipe='{"setting": {"modality": "mri", "task": "sr", "dim": "3d", "sampling": "image", "pattern": "kspace-truncation", "domain": "image", "dtype": "real", "coils": "single", "params": {"fraction": 0.1, "anatomy": "abdomen"}}}'.
+recipe:
+  status: reproduces-paper
+  paper: 10.1016/j.artmed.2021.102196
+  setting: {modality: mri, task: sr, dim: 3d, sampling: image, pattern: kspace-truncation, domain: image, dtype: real,
+            coils: single, params: {fraction: 0.0625, anatomy: abdomen}}
+  notes: >-
+    Not run to the end yet. Target SSIM at 25 / 10 / 6.25 % of k-space, main training: 0.986 / 0.961 / 0.939. The paper's perceptual loss
+    (L1 on the first three levels of a frozen U-Net-MSS trained on 7T MRA vessels) needs backbone weights that exist nowhere, so L1 is the
+    runnable default; with weights, use --model.loss='{"type": "perceptual", "loss_model": "unet3Dds", "weights": <file>, "n_level": 3}'.
+    Batch size 96 is the code's default, the paper does not state it; per_volume 1000 is about the number of patches on the paper's stride
+    grid (12 in plane, 6 between slices), taken at random positions.
+model:
+  arch: unet3d
+  arch_args: {depth: 3, wf: 6, padding: true, up_mode: upconv}
+  physics: {type: sr-kspace, img_size: [24, 24, 24], fraction: 0.0625, axes: [-2, -1], legacy_scale: true, mode: trilinear}
+  legacy: true
+  loss: l1
+  lr: 1.0e-4
+  norm: legacy
+data:
+  train: {type: pairs, input: DATA/CHAOS/Center6p25MaskWoPad, gt: DATA/CHAOS/gt, mode: patches, patch_size: 24, per_volume: 1000,
+          split_csv: DATA/CHAOS/split.csv, split: train}
+  val: {type: pairs, input: DATA/CHAOS/Center6p25MaskWoPad, gt: DATA/CHAOS/gt, mode: patches, patch_size: 24, per_volume: 100, fixed: true,
+        split_csv: DATA/CHAOS/split.csv, split: val}
+  batch_size: 96
+trainer: {max_epochs: 200, precision: 16-mixed, accelerator: auto, devices: 1}

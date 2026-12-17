@@ -1,0 +1,23 @@
+# Sharpening of axial CT slices, for example from a soft to a sharp kernel: 2D ReconResNet on slices with a lower in-plane MTF and
+# correlated noise, in HU. Same pixels in and out. Set the data with --data.train.root=...; `spacing` and `pixel_mm` are their pixel size.
+recipe:
+  status: tested
+  setting: {modality: ct, task: sr, dim: 2d, sampling: image, pattern: mtf-blur, domain: image, dtype: real,
+            coils: single, params: {mtf50: 0.35}}
+  notes: The blur and the noise are placeholders; `patternenhancer pcct calibrate` measures them on real pairs.
+model:
+  arch: reconresnet
+  arch_args: {out_act: null, forwardV: 1}
+  physics: {type: sr-ct, img_size: [256, 256], spacing: [0.7, 0.7], blur: {mtf50: 0.35}}  # mm, cycles/mm
+  noise: {type: ct-image, sigma: 15.0, pixel_mm: 0.7, nps: {peak: 0.3}}  # HU, cycles/mm
+  fine: 2
+  norm: window
+  window: [-1024, 3071]
+  loss: l1
+  lr: 1.0e-4
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+data:
+  train: {type: slices, root: DATA/CT/train, units: hu, crop: 256, mid_n: 200}
+  val: {type: slices, root: DATA/CT/val, units: hu, crop: 256, mid_n: 200}
+  batch_size: 4
+trainer: {max_epochs: 100, precision: 16-mixed, accelerator: auto, devices: 1}

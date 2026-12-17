@@ -1,0 +1,28 @@
+# ReconResNet (Chatterjee et al., Comput Biol Med 2022): radial golden-angle, 60 spokes of 512 (acceleration about 8.5), IXI T1.
+# Set the data as in reconresnet-paper-varden1d. 30 spokes: --model.pattern.name=Radial30spGA with
+# --recipe='{"setting": {"modality": "mri", "task": "recon", "dim": "2d", "sampling": "radial", "pattern": "golden-angle", "domain": "image", "dtype": "real", "coils": "single", "params": {"spokes": 30}}}'. Central slices / single slice: see that recipe.
+# `legacy: true` and `legacy_dcf: true`: the density compensation and the noise-free data the published radial weights were trained with.
+recipe:
+  status: reproduces-paper
+  paper: 10.1016/j.compbiomed.2022.105321
+  setting: {modality: mri, task: recon, dim: 2d, sampling: radial, pattern: golden-angle, domain: image, dtype: real,
+            coils: single, params: {spokes: 60}}
+  notes: >-
+    Not run to the end yet. Target SSIM 0.989 (IXI 3T volumes, 60 spokes) and 0.981 / 0.947 (OASIS, 60 / 30 spokes). The paper
+    simulated with PyNUFFT, this operator is torchkbnufft.
+model:
+  arch: reconresnet
+  physics: {type: nufft, img_size: [256, 256], legacy_dcf: true}
+  pattern: {type: fixture, name: Radial60spGA}
+  legacy: true
+  loss: ssim
+  lr: 1.0e-4
+  optimiser_args: {eps: 1.0e-9}
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+  norm: legacy
+  dc: hard
+data:
+  train: {type: slices, root: DATA/IXI/T1, split_csv: DATA/IXI/split.csv, split: train, crop: 256}
+  val: {type: slices, root: DATA/IXI/T1, split_csv: DATA/IXI/split.csv, split: val, crop: 256}
+  batch_size: 1
+trainer: {max_epochs: 50, precision: 16-mixed, accelerator: auto, devices: 1}

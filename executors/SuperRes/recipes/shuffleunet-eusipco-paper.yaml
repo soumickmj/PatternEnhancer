@@ -1,0 +1,28 @@
+# ShuffleUNet (Chatterjee et al., EUSIPCO 2021): x2 per axis super-resolution of IXI diffusion-weighted volumes (12.5 % of the voxels),
+# L1, Adam 1e-4, batch 4, 80 epochs, patches of 96x96x48 in the file's axis order, which is (48, 96, 96) here, depth first.
+# The inputs are the paper's own precomputed low-resolution volumes with the file names of the originals (FSL, sinc-interpolated back to their grid). `patternenhancer
+# simulate` writes HDF5 samples for the `measurements` dataset, not such folders. To simulate on the fly instead, set `data.train.type=patches`
+# and `data.train.root=<the originals>` (same for val, no `input`): the `physics` block, sized to one patch, then degrades each patch as an
+# image of its own, which is not what the paper did to the whole volume.
+# Set --data.train.input=DATA/IXI/DWI_LR --data.train.gt=DATA/IXI/DWI (the same for val).
+recipe:
+  status: reproduces-paper
+  paper: 10.23919/EUSIPCO54536.2021.9615963
+  setting: {modality: mri, task: sr, dim: 3d, sampling: image, pattern: image-resample, domain: image, dtype: real,
+            coils: single, params: {factor: 2}}
+  notes: >-
+    Not run to the end yet. Target SSIM 0.913 on the structural images. Patches per volume, the split (300 / 50 / 49 subjects) and the
+    learning-rate schedule are not given in the paper (none here). The paper used Kaiming normal initialisation, which is the model's own.
+model:
+  arch: shuffleunet
+  physics: {type: sr-image, img_size: [48, 96, 96], factor: 2}
+  legacy: true
+  loss: l1
+  lr: 1.0e-4
+data:
+  train: {type: pairs, input: DATA/IXI/DWI_LR, gt: DATA/IXI/DWI, mode: patches, patch_size: [48, 96, 96], per_volume: 8,
+          split_csv: DATA/IXI/dwi_split.csv, split: train}
+  val: {type: pairs, input: DATA/IXI/DWI_LR, gt: DATA/IXI/DWI, mode: patches, patch_size: [48, 96, 96], per_volume: 2, fixed: true,
+        split_csv: DATA/IXI/dwi_split.csv, split: val}
+  batch_size: 4
+trainer: {max_epochs: 80, precision: 16-mixed, accelerator: auto, devices: 1}

@@ -1,0 +1,26 @@
+# ReconResNet (Chatterjee et al., Comput Biol Med 2022): uniform Cartesian mask, every 4th line and 9 central lines (about 28 %),
+# the pattern of the mixed-pattern models. Set the data as in reconresnet-paper-varden1d.
+recipe:
+  status: reproduces-paper
+  paper: 10.1016/j.compbiomed.2022.105321
+  setting: {modality: mri, task: recon, dim: 2d, sampling: cartesian, pattern: uniform, domain: image, dtype: real,
+            coils: single, params: {step: 4}}
+  notes: >-
+    Not run to the end yet. The paper trained it only inside the four-pattern model (SSIM 0.968), which needs a dataset that
+    draws a pattern per sample; this is the single-pattern model.
+model:
+  arch: reconresnet
+  physics: {type: cartesian, img_size: [256, 256]}
+  pattern: {type: fixture, name: 1DUniform4step28per}
+  legacy: true
+  loss: ssim
+  lr: 1.0e-4
+  optimiser_args: {eps: 1.0e-9}
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+  norm: legacy
+  dc: hard
+data:
+  train: {type: slices, root: DATA/IXI/T1, split_csv: DATA/IXI/split.csv, split: train, crop: 256}
+  val: {type: slices, root: DATA/IXI/T1, split_csv: DATA/IXI/split.csv, split: val, crop: 256}
+  batch_size: 1
+trainer: {max_epochs: 50, precision: 16-mixed, accelerator: auto, devices: 1}

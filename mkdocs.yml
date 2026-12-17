@@ -1,0 +1,114 @@
+# The documentation site, built by Read the Docs (.readthedocs.yaml). Locally:
+#   pip install -r docs/requirements.txt && mkdocs serve
+# cli-reference.md, model-zoo.md, support-matrix.md, recipes.md and reproduction.md are generated from the code by
+# `python docs/generate.py` (needs the package). Commit them: tests/test_docs.py fails when one is out of date.
+site_name: PatternEnhancer
+site_description: Undersampled reconstruction and super-resolution for MRI and CT. Research use only.
+repo_url: https://github.com/soumickmj/PatternEnhancer
+docs_dir: docs
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      toggle: {icon: material/weather-sunny, name: Light mode}
+plugins:
+  - search
+markdown_extensions:
+  - tables
+  - admonition
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - toc:
+      permalink: true
+validation:
+  links: {anchors: warn, unrecognized_links: warn}
+exclude_docs: |
+  generate.py
+  requirements.txt
+  examples/
+nav:
+  - Home: index.md
+  - Get started:
+      - Install: install.md
+      - Containers: containers.md
+      - Quick start: quickstart.md
+      - Concepts: concepts.md
+  - User guide:
+      - Data:
+          - File formats: guide/data-formats.md
+          - Simulate training data: guide/simulate.md
+          - Operators: guide/operators.md
+      - Models and training:
+          - Models: guide/models.md
+          - Train: guide/train.md
+          - Fine-tune, chains, lineage: guide/finetune.md
+          - Losses: guide/losses.md
+          - Train without ground truth: guide/self-supervised.md
+      - Use and measure:
+          - Infer: guide/infer.md
+          - Uncertainty: guide/uncertainty.md
+          - Evaluate: guide/evaluate.md
+          - Profile: guide/profile.md
+          - Explain: guide/explain.md
+      - Tools:
+          - Browser interface: guide/gui.md
+          - Run on a cluster: guide/launch.md
+          - Weights: weights.md
+          - DICOM cohorts: guide/cohort.md
+          - Photon-counting CT: guide/pcct.md
+      - Developers:
+          - Python interface: guide/python-api.md
+          - Extend: guide/extending.md
+          - Developer contract: contract.md
+      - Configuration: configuration.md
+      - Troubleshooting: troubleshooting.md
+  - Tutorials:
+      - tutorials/index.md
+      - MRI Cartesian: tutorials/mri-cartesian.md
+      - MRI radial: tutorials/mri-radial.md
+      - MRI spiral: tutorials/mri-spiral.md
+      - MRI stack-of-stars 3D: tutorials/mri-stack-of-stars.md
+      - CT fan beam: tutorials/ct-fan.md
+      - CT parallel beam: tutorials/ct-parallel.md
+      - CT cone beam: tutorials/ct-cone.md
+      - MRI super-resolution: tutorials/mri-sr.md
+      - Dynamic MRI super-resolution: tutorials/mri-dynamic-sr.md
+      - Photon-counting CT: tutorials/pcct.md
+  - Reference:
+      - Commands: cli-reference.md
+      - Recipe reference: recipe-reference.md
+      - Recipe list: recipes.md
+      - Model zoo: model-zoo.md
+      - Support matrix: support-matrix.md
+      - Weight and data cards: cards.md
+      - Reproduction: reproduction.md
+      - Complex normalisation: complex-normalisation.md
+  - Data cards:
+      - data/index.md
+      - IXI: data/ixi.md
+      - OASIS-1: data/oasis1.md
+      - CHAOS: data/chaos.md
+      - DS6 7T MRA: data/ds6-mra.md
+      - fastMRI: data/fastmri.md
+      - TCIA CT Lymph Nodes: data/ct-lymph-nodes.md
+      - LungCT-Diagnosis: data/lungct-diagnosis.md
+      - Thermometry (private): data/thermometry.md
+  - Use and limits:
+      - Intended use: intended-use.md
+      - Known limitations: limitations.md
+      - Patient data: patient-data.md
+      - Licensing: licensing.md

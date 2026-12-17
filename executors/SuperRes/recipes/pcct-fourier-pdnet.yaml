@@ -1,0 +1,21 @@
+# Stage C: Fourier-PDNet; complex dual blocks on the Fourier transform of the image, real primal.
+recipe:
+  status: tested
+  base: pcct-unet3d.yaml
+  paper: 10.1038/s41598-025-96071-x
+  setting: {modality: ct, task: sr, dim: 3d, sampling: image, pattern: slice-thickening, domain: dual, dtype: real,
+            coils: single, params: {slice_fwhm: 1.6, slice_increment: 1.6}}
+model:
+  arch: fourier-pdnet
+  arch_args: {n_primary: 5, n_iterations: 10, init: x0, n_dual: 5, dim: 3, angular_padding: replicate, checkpointing: true}
+  # A config file replaces the whole block of its base, so the degradation is repeated here; a test compares them.
+  physics:
+    type: sr-ct-fourier
+    pad: 8
+    img_size: [64, 64, 64]
+    spacing: [0.4, 0.4, 0.4]
+    slice_fwhm: 1.6
+    slice_increment: 1.6
+    slice_profile: trapezoid
+    blur: {fwhm: 0.8}
+trainer: {precision: bf16-mixed}  # fp16 needs loss scaling, which torch lacks for complex weights; the output is float32

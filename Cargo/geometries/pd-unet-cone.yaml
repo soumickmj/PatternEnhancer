@@ -1,0 +1,9 @@
+# pd-unet-conebeam, utilities/ict_system.py default_cone_geometry: C-arm, 2x2 binned; lengths in mm, detector is rows x columns
+img_size: [128, 128, 128]
+n_angles: 360
+arc: 360
+source_distance: 160.0
+detector_distance: 240.0
+n_detectors: [240, 310]
+detector_spacing: [1.232, 1.232]
+pixel_spacing: 1.0

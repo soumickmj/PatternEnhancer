@@ -1,0 +1,24 @@
+# Sparse-view cone-beam CT, noise-aware and inverse-crime-free (views simulated from a twice finer grid): 3D PD-UNet on whole
+# 128^3 volumes. Needs CUDA and the extra patternenhancer[cone] (ASTRA, GPLv3). Set the data with --data.train.root=...
+recipe:
+  status: tested
+  setting: {modality: ct, task: recon, dim: 3d, sampling: cone, pattern: sparse-view, domain: dual, dtype: real,
+            coils: single, params: {sparsity: 16}}
+  notes: >-
+    Smoke-trained on a GPU only; the 128^3 size at fine 2 was not run.
+model:
+  arch: pd-unet
+  arch_args: {dim: 3, y_norm: zscore-column, image_factor: 0.025394852084501224}
+  physics: {type: ct-cone, geometry: pd-unet-cone}
+  pattern: {type: sparse-view, n_angles: 360, arc: 360, every: 16}
+  noise: {type: ct, I0: 100000}
+  fine: 2
+  loss: l1
+  norm: none
+  optimiser: AdamW
+  lr: 1.0e-3
+data:
+  train: {type: patches, root: DATA/CT/train, units: mu, patch_size: 128, per_volume: 1}
+  val: {type: patches, root: DATA/CT/val, units: mu, patch_size: 128, per_volume: 1, fixed: true}
+  batch_size: 1
+trainer: {max_epochs: 150, precision: 16-mixed, accelerator: auto, devices: 1, accumulate_grad_batches: 16}

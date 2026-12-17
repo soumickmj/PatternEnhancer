@@ -1,0 +1,160 @@
+PatternEnhancer
+Copyright 2019-2026 Soumick Chatterjee and contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This file records where parts of the code come from. It states facts found in the module docstrings of the ported files and in
+the licence files of the original repositories (checked in the local copies used for the port). Where something could not be
+confirmed, it says "to confirm". Every ported file also keeps its own header: original repository and path, copyright line,
+and what was changed.
+
+--------------------------------------------------------------------------------------------------------------------------------
+1. Code derived from earlier repositories
+--------------------------------------------------------------------------------------------------------------------------------
+
+Original repositories are under github.com/soumickmj/ unless another owner is named. "OvGU:ESF:MEMoRIAL" is the research group
+of Otto von Guericke University Magdeburg named in the original headers.
+
+Folder or file of this repository                          Derived from                                   Copyright holder named in the original
+---------------------------------------------------------  ---------------------------------------------  ----------------------------------------------
+Bridge/WarpDrives/ReconResNet/ReconResNet.py               NCC1701, Bridge/WarpDrives/ReconResNet         2019 Soumick Chatterjee & OvGU:ESF:MEMoRIAL
+Bridge/WarpDrives/ReconResNet/KSPReconResNet.py            NCC1701, same folder                           2020 Soumick Chatterjee & OvGU:ESF:MEMoRIAL
+Bridge/WarpDrives/ReconResNet/DualSpaceReconResNet.py      NCC1701, same folder                           2021 Soumick Chatterjee & OvGU:ESF:MEMoRIAL
+Bridge/WarpDrives/MoCo/                                    NCC1701, Bridge/WarpDrives/ReconResNet         2021 Soumick Chatterjee & OvGU:ESF:MEMoRIAL
+Bridge/WarpDrives/ShuffleUNet/                             NCC1701, Bridge/WarpDrives/ShuffleUNet         2020 Soumick Chatterjee & OvGU:ESF:MEMoRIAL
+                                                           (identical copies in DDoS, FTSuperResDynMRI, superres)
+Bridge/WarpDrives/DDoS/SRCNN.py                            DDoS, models/SRCNN3D*.py                       2020 Soumick Chatterjee & Geetha Doddapaneni Gopinath, OvGU
+Bridge/WarpDrives/DDoS/ThisNewNet.py                       DDoS, models/ThisNewNet.py                     2020 Soumick Chatterjee, OvGU
+Bridge/WarpDrives/DDoS/UNet.py                             DDoS, models/unet3D*.py (also in               2020 Soumick Chatterjee & Chompunuch Sarasaen, OvGU;
+                                                           FTSuperResDynMRI and superres)                 adapted from discuss.pytorch.org/t/unet-implementation/426
+Bridge/WarpDrives/DDoS/VSeg.py                             DDoS, models/unet3DvSeg_DeepSup.py             2020 Kartik Prabhu, Mahantesh Pattadkal & Soumick Chatterjee, OvGU
+Bridge/WarpDrives/DDoS/DenseNet.py                         DDoS, models/densenet.py, which is from        MIT, Copyright (c) 2017 Kensho Hara (section 3)
+                                                           github.com/kenshohara/3D-ResNets-PyTorch
+Bridge/WarpDrives/PDUNet/                                  pd-unet (branches ct and mri), pd-unet-conebeam, MIT, Copyright (c) 2022 phernst for pd-unet (text below);
+                                                           NCC1701 Bridge/WarpDrives/PDUNet               NCC1701 files: Soumick Chatterjee
+Bridge/WarpDrives/SuperRes/                                github.com/venkatesh-thiru/SuperRes,           2024 Venkatesh Thiru, Shudarsan Saravanan and co-authors
+                                                           training/models/
+Engineering/losses/complex.py                              pd-unet-mri, losses/rmse_loss.py and           MIT; header names Soumick Chatterjee (pd-unet's
+                                                           restoration_loss.py                            licence file names phernst, see section 3)
+Engineering/losses/perceptual.py                           NCC1701, Engineering/pLoss (copies in DDoS,    2020 Soumick Chatterjee & OvGU:ESF:MEMoRIAL
+                                                           FTSuperResDynMRI, superres)
+Engineering/losses/gradient.py                             superres, losses/ and SPSR_GG.py               2024 Venkatesh Thiru, Shudarsan Saravanan and co-authors
+Engineering/physics/ct.py (hu2mu, mu2hu)                   pd-unet (branch ct), utilities/transforms.py   MIT, Copyright (c) 2022 phernst
+Engineering/physics/radial_sinogram.py (idea)              pd-unet (branch mri), createh5_mri.py and      MIT, Copyright (c) 2022 phernst
+                                                           utilities/shiftcut.py
+Engineering/physics/nufft.py (radial_trajectory)           MRUnder, RadialUndersampling/GoldenAngle.py;   2019 Mario Breitkopf, Soumick Chatterjee & OvGU:ESF:MEMoRIAL
+                                                           pd-unet (mri), utilities/pyn/sampler.py
+Engineering/physics/multicoil.py (simulate_coil_maps)      MRUnder, utils/Coils.py, itself from           2019 Soumick Chatterjee & OvGU:ESF:MEMoRIAL;
+                                                           ismrmrd-python-tools after mri_birdcage.m      the older sources are to confirm
+                                                           of Jeff Fessler's IRT
+Engineering/physics/sr.py (centre_ratio_size)              MRUnder, CartesianUndersampling/CenterMask.py; 2019-2020 Soumick Chatterjee, Chompunuch Sarasaen & OvGU
+                                                           FTSuperResDynMRI, utils/customutils.py
+Engineering/simulate/patterns.py                           MRUnder, CartesianUndersampling/*.py           2019 Mario Breitkopf, Soumick Chatterjee & OvGU:ESF:MEMoRIAL
+Engineering/datasets/dynamic.py                            DDoS, utils/datasets_dyn.py (the pairing)      Soumick Chatterjee, OvGU (no year in the original)
+utils/complex_init.py                                      NCC1701, Engineering/utilities.py              Soumick Chatterjee
+
+Not derived (same idea, new code): Engineering/simulate/motion.py replaces NCC1701 Engineering/transforms/motion.py;
+Engineering/physics/fft.py (`sinc_resize`) replaces the Fourier resampling of tricorder and torchcomplex.
+
+--------------------------------------------------------------------------------------------------------------------------------
+2. Licence status of the original repositories
+--------------------------------------------------------------------------------------------------------------------------------
+
+Repository                                   Licence file in the copy used for the port       Status here
+-------------------------------------------  ----------------------------------------------   -----------------------------------------
+pd-unet (soumickmj, from phernst/pd-unet)    MIT, Copyright (c) 2022 phernst                  Compatible with Apache-2.0. Notice kept: section 3.
+NCC1701, FTSuperResDynMRI, DDoS, MRUnder     none                                             Soumick Chatterjee is the author and relicensed
+                                                                                              the ported code to Apache-2.0 for this repository.
+                                                                                              Co-authors named in the headers (Mario Breitkopf,
+                                                                                              Chompunuch Sarasaen, Geetha Doddapaneni Gopinath,
+                                                                                              Kartik Prabhu, Mahantesh Pattadkal) agree
+                                                                                              (confirmed on 14 December 2026).
+pd-unet-conebeam (soumickmj; author of the     none                                             Agreement confirmed by Soumick Chatterjee on 14
+                                                                                              December 2026. Authorship headers are
+cone-beam work: Philipp Ernst)                                                                  kept.
+superres (venkatesh-thiru/superres)            none                                             Agreement confirmed by Soumick Chatterjee on 14
+                                                                                              December 2026. Authorship headers are kept.
+tricorder (soumickmj), MIT, Copyright (c)      MIT                                              No code copied. Not a dependency.
+2023 Soumick Chatterjee
+pytorch-complex (soumickmj), MIT, Copyright    MIT; utils/signaltools.py carries a GPL tag      A dependency (`pytorch-complex==0.2.1`), installed from
+(c) 2020 Soumick Chatterjee                                                                       PyPI, not copied. The GPL-tagged file ships inside the
+                                                                                                  installed package; this code does not import it directly (only
+                                                                                                  torchcomplex.nn.init; the tests also use torchcomplex.nn).
+fastMRI (facebookresearch/fastMRI)             MIT (GitHub repository; code only)               No fastMRI file was copied. Engineering/datasets/fastmri.py
+                                                                                                  is a reader written for the file format.
+                                                                                                  Engineering/simulate/patterns.py (`equispaced`,
+                                                                                                  `random`, `_low_lines`) re-implements the behaviour of
+                                                                                                  fastMRI's EquispacedMaskFractionFunc and RandomMaskFunc
+                                                                                                  with a torch generator. Its MIT notice is in section 3.
+                                                                                                  The fastMRI data have their own terms: docs/data/fastmri.md.
+ASTRA Toolbox                                  GPLv3                                            Optional extra `cone`. Not imported unless a cone-beam
+                                                                                                  operator is built. See containers/ASTRA-NOTICE.md.
+
+Third-party packages are installed from their own distributions and keep their own licences (PyTorch, Lightning, DeepInverse,
+TorchIO, PEFT, and others, see pyproject.toml and containers/requirements.lock).
+
+--------------------------------------------------------------------------------------------------------------------------------
+3. Notices that must travel with the derived code
+--------------------------------------------------------------------------------------------------------------------------------
+
+pd-unet (https://github.com/phernst/pd-unet), used in Bridge/WarpDrives/PDUNet/, Engineering/losses/complex.py,
+Engineering/physics/ct.py and Engineering/physics/radial_sinogram.py:
+
+MIT License
+
+Copyright (c) 2022 phernst
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The losses in Engineering/losses/complex.py were written by Soumick Chatterjee inside the pd-unet repository (branch mri). The
+licence file of that repository names phernst as the copyright holder, so the notice above is reproduced for them as well.
+
+DenseNet.py (Bridge/WarpDrives/DDoS/) comes from github.com/kenshohara/3D-ResNets-PyTorch. The licence of that repository
+(read at github.com on 14 December 2026; the DDoS copy has no licence file) is:
+
+MIT License
+
+Copyright (c) 2017 Kensho Hara
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+fastMRI (https://github.com/facebookresearch/fastMRI), whose mask functions Engineering/simulate/patterns.py re-implements
+(`equispaced`, `random`), is under the same MIT terms as above:
+
+Copyright (c) Facebook, Inc. and its affiliates.
+
+The weights are not covered by this file: docs/licensing.md. The `full` container image also holds weights of DeepInverse
+(deepinv/drunet, deepinv/ram) and torchvision (ResNeXt-101 32x8d, DenseNet-161), BSD-3-Clause; the licence
+texts are in the deepinv and torchvision packages of the image, the sources in /opt/patternenhancer/docs/weights.lock.json.

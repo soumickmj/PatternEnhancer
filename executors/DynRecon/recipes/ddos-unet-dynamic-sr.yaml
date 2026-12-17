@@ -1,0 +1,18 @@
+# Dynamic 3D MRI super-resolution, noise-aware: DDoS-UNet on patches, with the previous time point as prior, synthetic dynamics from static
+# volumes, k-space truncation in plane with noise. Set --data.train.root=DATA/MRI/train; the patch size must equal physics.img_size
+# (depth first). Real dynamic series on disk: type `dynamic` with root, `static` and no `synthetic` (see Engineering/datasets/dynamic.py).
+recipe:
+  status: tested
+  setting: {modality: mri, task: sr, dim: 3d+t, sampling: image, pattern: kspace-truncation, domain: image, dtype: real,
+            coils: single, params: {fraction: 0.0625}}
+model:
+  arch: ddos-unet
+  physics: {type: sr-kspace, img_size: [32, 128, 128], fraction: 0.0625, axes: [-2, -1]}
+  noise: {type: gaussian, snr_db: 40}
+  loss: l1
+  lr: 1.0e-4
+data:
+  train: {type: dynamic, root: DATA/MRI/train, synthetic: true, patch_size: [32, 128, 128]}
+  val: {type: dynamic, root: DATA/MRI/val, synthetic: true, patch_size: [32, 128, 128], fixed: true}
+  batch_size: 2
+trainer: {max_epochs: 100, precision: 16-mixed, accelerator: auto, devices: 1}

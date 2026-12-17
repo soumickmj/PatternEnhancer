@@ -1,0 +1,22 @@
+Bootstrap: localimage
+From: {{ SLIM }}
+
+# The full image, built without Docker: the slim SIF plus every weight in the lock file, offline.
+#   apptainer build --build-arg SLIM=dist/patternenhancer-slim.sif patternenhancer-full.sif containers/patternenhancer-full.def
+# Run from the repository root with ./weights made by `containers/release.sh weights`. `build.sh full` does all of it.
+# Runscript, apps, help and ASTRA notice are inherited from the slim image.
+
+%files
+    weights/* /opt/patternenhancer/weights/
+    Cargo/weights.lock.json /opt/patternenhancer/docs/weights.lock.json
+    containers/check_weights.py /opt/patternenhancer/check_weights.py
+
+%post
+    python /opt/patternenhancer/check_weights.py /opt/patternenhancer/docs/weights.lock.json /opt/patternenhancer/weights
+    rm /opt/patternenhancer/check_weights.py
+    chmod -R a+rX /opt/patternenhancer  # files keep the modes of the host; a setuid Singularity reads them as another user
+    W=/opt/patternenhancer/weights/third-party
+    echo "export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_CACHE=$W/hub TORCH_HOME=$W/torch" > /.singularity.d/env/91-offline.sh
+
+%labels
+    Weights full

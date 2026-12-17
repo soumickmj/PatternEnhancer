@@ -1,0 +1,19 @@
+# Spiral MRI, noise-aware: ReconResNet on the density-compensated NUFFT adjoint. No published model uses spirals; this
+# only shows that the operator and the engine work together. Set the data with --data.train.root=...
+recipe:
+  status: tested
+  setting: {modality: mri, task: recon, dim: 2d, sampling: spiral, pattern: spiral, domain: image, dtype: real,
+            coils: single, params: {arms: 16, turns: 8}}
+model:
+  arch: reconresnet
+  physics: {type: nufft, img_size: [256, 256]}
+  pattern: {type: spiral, arms: 16, turns: 8}
+  noise: {type: gaussian, snr_db: 25}
+  loss: l1
+  lr: 1.0e-4
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+data:
+  train: {type: slices, root: DATA/MRI/train, crop: 256, mid_per: 0.5}
+  val: {type: slices, root: DATA/MRI/val, crop: 256, mid_per: 0.5}
+  batch_size: 4
+trainer: {max_epochs: 100, precision: 16-mixed, accelerator: auto, devices: 1}

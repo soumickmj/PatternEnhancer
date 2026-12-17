@@ -1,0 +1,22 @@
+# Low-dose parallel-beam CT denoising: ReconResNet on the filtered back-projection of all 180 views measured with few photons
+# (I0 per ray; simulated from a twice finer grid). Set the data with --data.train.root=...; the dose: --model.noise.I0=...
+recipe:
+  status: tested
+  setting: {modality: ct, task: denoise, dim: 2d, sampling: parallel, pattern: full, domain: image, dtype: real,
+            coils: single, params: {I0: 2000}}
+model:
+  arch: reconresnet
+  # linear head and the input added back: with the default head the attenuation follows the noisiest pixel of the input
+  arch_args: {out_act: null, forwardV: 1}
+  physics: {type: ct-parallel, geometry: pd-unet-parallel}
+  pattern: {type: full, n_angles: 180, arc: 180}
+  noise: {type: ct, I0: 2000}
+  fine: 2
+  loss: l1
+  lr: 1.0e-4
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+data:
+  train: {type: slices, root: DATA/CT/train, units: mu, size: 256, mid_n: 200}
+  val: {type: slices, root: DATA/CT/val, units: mu, size: 256, mid_n: 200}
+  batch_size: 4
+trainer: {max_epochs: 100, precision: 16-mixed, accelerator: auto, devices: 1}

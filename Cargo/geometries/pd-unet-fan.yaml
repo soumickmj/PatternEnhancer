@@ -1,0 +1,9 @@
+# pd-unet (ct branch), utilities/fan_geometry.py: fan beam, flat detector; lengths in mm
+img_size: [256, 256]
+n_angles: 360
+arc: 360
+source_distance: 400.0
+detector_distance: 150.0
+n_detectors: 511
+detector_spacing: 1.0
+pixel_spacing: 1.0

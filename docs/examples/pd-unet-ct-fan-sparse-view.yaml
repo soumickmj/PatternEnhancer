@@ -1,0 +1,73 @@
+# pd-unet-ct-fan-sparse-view, shrunk to run in seconds on phantoms (sizes, widths and the pattern are made small).
+# The recipe: head is unchanged, so the card of a weight trained with this file names the full-size setting, not the shrunk one.
+# Throw these weights away, and never put them on PATTERNENHANCER_WEIGHTS_PATH. For real work: patternenhancer train --config pd-unet-ct-fan-sparse-view
+recipe:
+  status: tested
+  setting:
+    modality: ct
+    task: recon
+    dim: 2d
+    sampling: fan
+    pattern: sparse-view
+    domain: dual
+    dtype: real
+    coils: single
+    params:
+      sparsity: 8
+model:
+  arch: pd-unet
+  arch_args:
+    image_factor: 0.0254
+    n_dual: 3
+  physics:
+    type: ct-fan
+    img_size:
+    - 32
+    - 32
+    n_angles: 36
+    arc: 360
+    n_detectors: 48
+    detector_spacing: 1.0
+    pixel_spacing: 1.0
+    source_distance: 100.0
+    detector_distance: 40.0
+  pattern:
+    type: sparse-view
+    n_angles: 36
+    arc: 360
+    every: 4
+  noise:
+    type: ct
+    I0: 100000
+  fine: 2
+  loss: l1
+  norm: none
+  lr: 0.003
+  scheduler: null
+  optimiser_args: null
+data:
+  train:
+    type: phantom
+    size: &id001
+    - 32
+    - 32
+    length: 4
+    window: &id002
+    - 0.0
+    - 0.04
+  val:
+    type: phantom
+    size: *id001
+    length: 2
+    seed: 1
+    window: *id002
+  batch_size: 2
+trainer:
+  max_epochs: 6
+  accelerator: cpu
+  devices: 1
+  precision: 32
+  logger: false
+  enable_progress_bar: false
+  enable_model_summary: false
+  log_every_n_steps: 1

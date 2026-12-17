@@ -1,0 +1,11 @@
+# Stages B and C: 3D ReconResNet, linear head. forwardV 1 adds the input to the output: the instance norm inside the network
+# forgets the mean of a patch, and with it the absolute HU.
+recipe:
+  status: tested
+  base: pcct-unet3d.yaml
+  paper: 10.1016/j.compbiomed.2022.105321
+  setting: {modality: ct, task: sr, dim: 3d, sampling: image, pattern: slice-thickening, domain: image, dtype: real,
+            coils: single, params: {slice_fwhm: 1.6, slice_increment: 1.6}}
+model:
+  arch: reconresnet
+  arch_args: {is3D: true, out_act: null, forwardV: 1}

@@ -1,0 +1,27 @@
+# Complex dual-domain Cartesian MRI, noise-aware: Fourier-PDNet on complex images. Magnitude data get a synthetic smooth
+# phase (`phase`), so the network must also restore the phase; complex data on disk (thermometry, fastMRI) need no `phase`.
+# Set the data with --data.train.root=...
+recipe:
+  status: tested
+  setting: {modality: mri, task: recon, dim: 2d, sampling: cartesian, pattern: varden1d, domain: dual, dtype: complex,
+            coils: single, params: {fraction: 0.25}}
+  notes: >-
+    Phase is synthetic unless the data are complex.
+model:
+  arch: fourier-pdnet
+  arch_args: {complex_primal: true}
+  representation: complex
+  physics: {type: cartesian, img_size: [256, 256]}
+  pattern: {type: varden1d, fraction: 0.25}
+  noise: {type: gaussian, snr_db: 25}
+  phase: {}
+  loss: complex-l1
+  dc: soft  # hard puts the noise of the measurements back into the image
+  lr: 1.0e-4
+  optimiser_args: {eps: 1.0e-9}
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+data:
+  train: {type: slices, root: DATA/MRI/train, crop: 256, mid_per: 0.5}
+  val: {type: slices, root: DATA/MRI/val, crop: 256, mid_per: 0.5}
+  batch_size: 1
+trainer: {max_epochs: 100, precision: 32, accelerator: auto, devices: 1}

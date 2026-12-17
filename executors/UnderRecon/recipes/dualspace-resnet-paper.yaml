@@ -1,0 +1,26 @@
+# Dual-space ReconResNet (NCC1701 model 2: k-space network, then image network), 1D Varden 30 %, IXI T1. Set the data as in
+# reconresnet-paper-varden1d.
+recipe:
+  status: experimental
+  setting: {modality: mri, task: recon, dim: 2d, sampling: cartesian, pattern: varden1d, domain: dual, dtype: real,
+            coils: single, params: {fraction: 0.3}}
+  notes: >-
+    Not run to the end yet. No publication describes this model; connect_mode serial and post_interp_convtrans true are
+    the defaults of the original executor, the rest is that of ReconResNet. The k-space network has the normalisation that the original lacks
+    (complex_norm rms): without it the training ends in NaN, see docs/complex-normalisation.md.
+model:
+  arch: dualspace-resnet
+  arch_args: {connect_mode: serial, post_interp_convtrans: true}
+  physics: {type: cartesian, img_size: [256, 256]}
+  pattern: {type: fixture, name: 1DVarden30}
+  legacy: true
+  loss: ssim
+  lr: 1.0e-4
+  optimiser_args: {eps: 1.0e-9}
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+  norm: legacy
+data:
+  train: {type: slices, root: DATA/IXI/T1, split_csv: DATA/IXI/split.csv, split: train, crop: 256}
+  val: {type: slices, root: DATA/IXI/T1, split_csv: DATA/IXI/split.csv, split: val, crop: 256}
+  batch_size: 1
+trainer: {max_epochs: 50, precision: 32, accelerator: auto, devices: 1}

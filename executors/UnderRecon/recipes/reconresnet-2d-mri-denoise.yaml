@@ -1,0 +1,19 @@
+# Denoising of low-SNR magnitude MRI: ReconResNet on images with Rician noise (complex noise on an image with a synthetic phase, then
+# the magnitude). Set the data with --data.train.root=...; the noise with --model.noise.snr_db=...
+recipe:
+  status: tested
+  setting: {modality: mri, task: denoise, dim: 2d, sampling: cartesian, pattern: none, domain: image, dtype: real,
+            coils: single, params: {snr_db: 15}}
+model:
+  arch: reconresnet
+  physics: {type: identity}
+  noise: {type: gaussian, snr_db: 15}
+  phase: {}
+  loss: l1
+  lr: 1.0e-4
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+data:
+  train: {type: slices, root: DATA/MRI/train, crop: 256, mid_per: 0.5}
+  val: {type: slices, root: DATA/MRI/val, crop: 256, mid_per: 0.5}
+  batch_size: 4
+trainer: {max_epochs: 100, precision: 16-mixed, accelerator: auto, devices: 1}

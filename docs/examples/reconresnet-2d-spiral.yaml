@@ -1,0 +1,61 @@
+# reconresnet-2d-spiral, shrunk to run in seconds on phantoms (sizes, widths and the pattern are made small).
+# The recipe: head is unchanged, so the card of a weight trained with this file names the full-size setting, not the shrunk one.
+# Throw these weights away, and never put them on PATTERNENHANCER_WEIGHTS_PATH. For real work: patternenhancer train --config reconresnet-2d-spiral
+recipe:
+  status: tested
+  setting:
+    modality: mri
+    task: recon
+    dim: 2d
+    sampling: spiral
+    pattern: spiral
+    domain: image
+    dtype: real
+    coils: single
+    params:
+      arms: 16
+      turns: 8
+model:
+  arch: reconresnet
+  physics:
+    type: nufft
+    img_size:
+    - 32
+    - 32
+  pattern:
+    type: spiral
+    arms: 4
+    turns: 3
+  noise:
+    type: gaussian
+    snr_db: 25
+  loss: l1
+  lr: 0.003
+  scheduler: null
+  optimiser_args: null
+  arch_args:
+    res_blocks: 1
+    starting_nfeatures: 4
+    res_drop_prob: 0.0
+data:
+  train:
+    type: phantom
+    size: &id001
+    - 32
+    - 32
+    length: 4
+  val:
+    type: phantom
+    size: *id001
+    length: 2
+    seed: 1
+  batch_size: 2
+trainer:
+  max_epochs: 6
+  accelerator: cpu
+  devices: 1
+  precision: 32
+  logger: false
+  enable_progress_bar: false
+  enable_model_summary: false
+  log_every_n_steps: 1

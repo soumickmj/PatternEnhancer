@@ -1,0 +1,25 @@
+# ReconResNet paper settings (CBM 2022) for 1D variable-density 30 %, on your own fully sampled slices.
+recipe:
+  status: tested
+  paper: 10.1016/j.compbiomed.2022.105321
+  setting: {modality: mri, task: recon, dim: 2d, sampling: cartesian, pattern: varden1d, domain: image, dtype: real,
+            coils: single, params: {fraction: 0.3, mask_file: 1DVarden30}}
+model:
+  arch: reconresnet
+  physics: {type: cartesian, img_size: [256, 256]}
+  pattern: {type: fixture, name: 1DVarden30}
+  noise: {type: gaussian, snr_db: 25}
+  loss: ssim
+  lr: 1.0e-4
+  optimiser_args: {eps: 1.0e-9}
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+  norm: legacy
+data:
+  train: {type: phantom, size: [256, 256], length: 32}
+  val: {type: phantom, size: [256, 256], length: 4, seed: 1}
+  batch_size: 1
+trainer:
+  max_epochs: 50
+  precision: 16-mixed
+  accelerator: auto
+  devices: 1

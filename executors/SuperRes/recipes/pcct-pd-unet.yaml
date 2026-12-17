@@ -1,0 +1,10 @@
+# Stage C: PD-UNet; the dual blocks work on the low-resolution image, the operator is the degradation.
+recipe:
+  status: tested
+  base: pcct-unet3d.yaml
+  paper: 10.1016/j.neunet.2023.08.004
+  setting: {modality: ct, task: sr, dim: 3d, sampling: image, pattern: slice-thickening, domain: dual, dtype: real,
+            coils: single, params: {slice_fwhm: 1.6, slice_increment: 1.6}}
+model:
+  arch: pd-unet
+  arch_args: {n_primary: 4, n_iterations: 2, n_dual: 5, dim: 3, angular_padding: replicate, checkpointing: true}

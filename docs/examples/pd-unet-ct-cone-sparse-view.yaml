@@ -1,0 +1,81 @@
+# pd-unet-ct-cone-sparse-view, shrunk to run in seconds on phantoms (sizes, widths and the pattern are made small).
+# The recipe: head is unchanged, so the card of a weight trained with this file names the full-size setting, not the shrunk one.
+# Throw these weights away, and never put them on PATTERNENHANCER_WEIGHTS_PATH. For real work: patternenhancer train --config pd-unet-ct-cone-sparse-view
+recipe:
+  status: tested
+  setting:
+    modality: ct
+    task: recon
+    dim: 3d
+    sampling: cone
+    pattern: sparse-view
+    domain: dual
+    dtype: real
+    coils: single
+    params:
+      sparsity: 16
+  notes: Smoke-trained on a GPU only; the 128^3 size at fine 2 was not run.
+model:
+  arch: pd-unet
+  arch_args:
+    image_factor: 0.0254
+    n_dual: 3
+    dim: 3
+    y_norm: zscore-column
+  physics:
+    type: ct-cone
+    img_size:
+    - 16
+    - 16
+    - 16
+    n_detectors:
+    - 24
+    - 24
+    source_distance: 60.0
+    detector_distance: 40.0
+    n_angles: 24
+    arc: 360
+    pixel_spacing: 1.0
+    detector_spacing: 1.5
+  pattern:
+    type: sparse-view
+    n_angles: 24
+    arc: 360
+    every: 4
+  noise:
+    type: ct
+    I0: 100000
+  fine: 2
+  loss: l1
+  norm: none
+  optimiser: AdamW
+  lr: 0.003
+  scheduler: null
+  optimiser_args: null
+data:
+  train:
+    type: phantom
+    size: &id001
+    - 16
+    - 16
+    - 16
+    length: 4
+    window: &id002
+    - 0.0
+    - 0.04
+  val:
+    type: phantom
+    size: *id001
+    length: 2
+    seed: 1
+    window: *id002
+  batch_size: 2
+trainer:
+  max_epochs: 6
+  accelerator: gpu
+  devices: 1
+  precision: 32
+  logger: false
+  enable_progress_bar: false
+  enable_model_summary: false
+  log_every_n_steps: 1

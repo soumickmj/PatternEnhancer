@@ -1,0 +1,29 @@
+# FTDyn subject-specific fine-tuning (Sarasaen, Chatterjee et al., Artif Intell Med 2021): the main model (ftdyn-unet3d-paper, or the
+# weight on the Hub) is trained for one epoch with learning rate 1e-6 on the subject's static high-resolution planning scan and its
+# k-space-truncated copy, then applied to the dynamic series of that subject. Use it with
+#   patternenhancer finetune --weight <main weight> --config ftdyn-subject-finetune --method full --output <new weight> \
+#       --data.train.input=DATA/subject/static_LR --data.train.gt=DATA/subject/static_HR --data.val=null
+# The inputs are the paper's own precomputed low-resolution volumes with the file names of the originals (the static scan, cropped in plane and trilinearly interpolated back). `patternenhancer
+# simulate` writes HDF5 samples for the `measurements` dataset, not such folders. To simulate on the fly instead, set `data.train.type=patches`
+# and `data.train.root=<the originals>` (same for val, no `input`): the `physics` block, sized to one patch, then degrades each patch as an
+# image of its own, which is not what the paper did to the whole volume.
+# The architecture and `norm` come from the parent weight. The scan is not co-registered with the dynamic series.
+recipe:
+  status: reproduces-paper
+  paper: 10.1016/j.artmed.2021.102196
+  setting: {modality: mri, task: sr, dim: 3d, sampling: image, pattern: kspace-truncation, domain: image, dtype: real,
+            coils: single, params: {fraction: 0.0625, anatomy: abdomen}}
+  notes: >-
+    Not run to the end yet. Target SSIM at 25 / 10 / 6.25 %, fine-tuned: 0.993 / 0.973 / 0.957. The paper's patches had stride 1
+    (about 600 000 per scan); per_volume 20000 random patches are a smaller epoch. The paper fine-tuned for about 8 h per subject.
+model:
+  arch: unet3d
+  physics: {type: sr-kspace, img_size: [24, 24, 24], fraction: 0.0625, axes: [-2, -1], legacy_scale: true, mode: trilinear}
+  legacy: true
+  loss: l1
+  lr: 1.0e-6
+  norm: legacy
+data:
+  train: {type: pairs, input: DATA/subject/static_LR, gt: DATA/subject/static_HR, mode: patches, patch_size: 24, per_volume: 20000}
+  batch_size: 96
+trainer: {max_epochs: 1, precision: 16-mixed, accelerator: auto, devices: 1}

@@ -1,0 +1,24 @@
+# Limited-angle fan-beam CT, noise-aware and inverse-crime-free: PD-UNet with 150 degrees of the 360 and replicate padding
+# along the angles (wrapping them would join the two ends of the arc). Set the data with --data.train.root=...
+recipe:
+  status: tested
+  setting: {modality: ct, task: recon, dim: 2d, sampling: fan, pattern: limited-angle, domain: dual, dtype: real,
+            coils: single, params: {degrees: 150, start: 0}}
+  notes: >-
+    No Parker weights, so the first reconstruction is only approximate; the network learns the rest.
+model:
+  arch: pd-unet
+  arch_args: {image_factor: 0.025394852084501224, angular_padding: replicate}
+  physics: {type: ct-fan, geometry: pd-unet-fan}
+  pattern: {type: limited-angle, n_angles: 360, arc: 360, degrees: 150, start: 0}
+  noise: {type: ct, I0: 100000}
+  fine: 2
+  loss: l1
+  norm: none
+  lr: 1.0e-3
+  scheduler: {type: CosineAnnealingLR, T_max: 150}
+data:
+  train: {type: slices, root: DATA/CT/train, units: mu, size: 256, mid_n: 200}
+  val: {type: slices, root: DATA/CT/val, units: mu, size: 256, mid_n: 200}
+  batch_size: 16
+trainer: {max_epochs: 150, precision: 16-mixed, accelerator: auto, devices: 1, accumulate_grad_batches: 2}

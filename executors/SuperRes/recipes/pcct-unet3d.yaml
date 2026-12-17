@@ -1,0 +1,40 @@
+# 3D super-resolution of photon-counting CT in image space. This is also the base of all other pcct-* recipes: they name it
+# under `recipe: base` and change the model only, so data, HU window, loss and budget are the same for every model.
+#
+# PLACEHOLDERS, to be replaced before any real training:
+#   model.physics, model.noise  by the output of `patternenhancer pcct calibrate` (--degradation)
+#   data                        by the site's thin, sharp PCCT series (--data, --split-csv); the phantoms only test the pipeline
+recipe:
+  status: tested
+  paper: 10.1016/j.artmed.2021.102196
+  setting: {modality: ct, task: sr, dim: 3d, sampling: image, pattern: slice-thickening, domain: image, dtype: real,
+            coils: single, params: {slice_fwhm: 1.6, slice_increment: 1.6}}
+  notes: HU end to end, one wide window for every anatomy. Research use only.
+model:
+  arch: unet3d
+  physics:  # mm; HR voxels of 0.4 mm, slices of 1.6 mm
+    type: sr-ct
+    img_size: [64, 64, 64]
+    spacing: [0.4, 0.4, 0.4]
+    slice_fwhm: 1.6
+    slice_increment: 1.6
+    slice_profile: trapezoid
+    blur: {fwhm: 0.8}
+  noise: {type: ct-image, sigma: 20.0, pixel_mm: 0.4, nps: {peak: 0.5}}  # HU, cycles/mm
+  fine: 2.0
+  norm: window
+  window: [-1024, 3071]
+  loss: l1  # or mse, {type: ssim, dim: 3}, ... with --model.loss, the same for all models of a comparison
+  lr: 1.0e-4
+  optimiser: AdamW
+data:
+  train: {type: phantom, size: [64, 64, 64], length: 64, n_ellipses: 40, window: [-1000, 1000]}
+  val: {type: phantom, size: [64, 64, 64], length: 8, seed: 1, n_ellipses: 40, window: [-1000, 1000]}
+  batch_size: 2
+  num_workers: 4
+trainer:
+  max_epochs: 100
+  max_time: "02:00:00:00"  # days:hours:minutes:seconds, the same cap for every model
+  precision: 16-mixed  # bf16 rounds soft tissue to 8 HU
+  accelerator: auto
+  devices: 1

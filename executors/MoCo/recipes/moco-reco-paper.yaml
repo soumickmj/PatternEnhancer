@@ -1,0 +1,23 @@
+# Motion correction of the k-space centre followed by ReconResNet (NCC1701 MoCo3D, model 10), on IXI T1 axial slices corrupted on the fly
+# by rigid in-plane motion. Set --data.train.root=DATA/IXI/T1_axial and --data.train.split_csv=<your split>. Training supervises the
+# corrected image at the resolution of the k-space centre as well (the network's own aux loss).
+recipe:
+  status: reproduces-paper
+  setting: {modality: mri, task: moco, dim: 2d, sampling: cartesian, pattern: motion, domain: dual, dtype: real,
+            coils: single, params: {segments: 8, degrees: 3.0, translation: 3.0}}
+  notes: >-
+    Not run to the end yet; no publication describes this model. The original engine builds it from class defaults (only upinterp_algo
+    comes from the script). Defaults of the NCC1701 MoCo3D script (Adam 1e-4,
+    StepLR 50 / 0.1, 250 epochs, batch 1, divbymaxvol) with L1 instead of its perceptual loss, which needs downloaded ImageNet weights.
+model:
+  arch: moco-reco
+  pattern: {type: motion, segments: 8, degrees: 3.0, translation: 3.0}
+  loss: l1
+  lr: 1.0e-4
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+  norm: legacy
+data:
+  train: {type: slices, root: DATA/IXI/T1_axial, split_csv: DATA/IXI/split.csv, split: train, mid_n: 50, crop: 256}
+  val: {type: slices, root: DATA/IXI/T1_axial, split_csv: DATA/IXI/split.csv, split: val, mid_n: 50, crop: 256}
+  batch_size: 1
+trainer: {max_epochs: 250, precision: 32, accelerator: auto, devices: 1}

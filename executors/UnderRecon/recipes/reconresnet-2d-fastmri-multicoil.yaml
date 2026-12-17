@@ -1,0 +1,26 @@
+# Multi-coil Cartesian MRI on raw data: ReconResNet on the coil-combined image of fastMRI files. The dataset crops the readout oversampling
+# away and estimates the coil maps with ESPIRiT from the fully sampled k-space; the mask is drawn anew for every slice and epoch. Set
+# --data.train.root=... and --data.val.root=... (folders of multi-coil .h5 files). The first epoch is slow: ESPIRiT takes about 10 s per
+# slice with 15 coils on a CPU, so use workers, and `cached_maps` where the memory allows (about 12 MB per slice of 320 x 320 with 15 coils).
+# Slices of another matrix than 320 x 320 (brain): give model.physics.img_size and data.*.size the same numbers.
+recipe:
+  status: tested
+  setting: {modality: mri, task: recon, dim: 2d, sampling: cartesian, pattern: equispaced, domain: image, dtype: real,
+            coils: multi, params: {accel: 4}}
+  notes: >-
+    Smoke-tested on a synthetic file in the fastMRI layout, not on fastMRI data. The truth is the magnitude of the coil-combined image of
+    the measured k-space, so it has the noise of the scanner; the simulation adds a little more.
+model:
+  arch: reconresnet
+  physics: {type: multicoil, img_size: [320, 320]}
+  pattern: {type: equispaced, accel: 4, centre: 0.08}
+  noise: {type: gaussian, snr_db: 40}
+  loss: l1
+  lr: 1.0e-4
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+data:
+  train: {type: fastmri, root: DATA/fastMRI/multicoil_train, size: 320}
+  val: {type: fastmri, root: DATA/fastMRI/multicoil_val, size: 320}
+  batch_size: 4
+  num_workers: 4
+trainer: {max_epochs: 50, precision: 16-mixed, accelerator: auto, devices: 1}

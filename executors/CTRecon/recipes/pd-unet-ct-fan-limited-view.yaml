@@ -1,0 +1,22 @@
+# Limited-view fan-beam CT: PD-UNet with 45 random views of the 360, another set for every slice and epoch. Noise-aware and
+# inverse-crime-free. Set the data with --data.train.root=... (volumes in HU)
+recipe:
+  status: tested
+  setting: {modality: ct, task: recon, dim: 2d, sampling: fan, pattern: limited-view, domain: dual, dtype: real,
+            coils: single, params: {count: 45}}
+model:
+  arch: pd-unet
+  arch_args: {image_factor: 0.025394852084501224}
+  physics: {type: ct-fan, geometry: pd-unet-fan}
+  pattern: {type: limited-view, n_angles: 360, arc: 360, count: 45}
+  noise: {type: ct, I0: 100000}
+  fine: 2
+  loss: l1
+  norm: none
+  lr: 1.0e-3
+  scheduler: {type: CosineAnnealingLR, T_max: 150}
+data:
+  train: {type: slices, root: DATA/CT/train, units: mu, size: 256, mid_n: 200}
+  val: {type: slices, root: DATA/CT/val, units: mu, size: 256, mid_n: 200}
+  batch_size: 16
+trainer: {max_epochs: 150, precision: 16-mixed, accelerator: auto, devices: 1, accumulate_grad_batches: 2}

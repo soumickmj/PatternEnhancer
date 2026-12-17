@@ -1,0 +1,26 @@
+# k-space-centre motion correction network (NCC1701 MoCo3D, model 8; no paper describes it): IXI T1 axial slices
+# corrupted on the fly by rigid in-plane motion during a Cartesian scan. Set --data.train.root=DATA/IXI/T1_axial and
+# --data.train.split_csv=<your split>. The complex variant (model 9): --model.arch_args='{"complex_moconet": true, "out_act": null,
+# "do_batchnorm": true}' with --recipe='{"setting": {"modality": "mri", "task": "moco", "dim": "2d", "sampling": "cartesian", "pattern": "motion", "domain": "kspace", "dtype": "complex", "coils": "single", "params": {"segments": 8, "degrees": 3.0, "translation": 3.0}}}'.
+recipe:
+  status: reproduces-paper
+  setting: {modality: mri, task: moco, dim: 2d, sampling: cartesian, pattern: motion, domain: kspace, dtype: real,
+            coils: single, params: {segments: 8, degrees: 3.0, translation: 3.0}}
+  notes: >-
+    Not run to the end yet. No publication states this model's hyperparameters or numbers (the RetroMoCo workshop paper uses other networks); the architecture is the
+    one the original engine builds (only updown_blocks and upinterp_algo come from the script, the rest are class defaults); the others are the defaults of the NCC1701 MoCo3D
+    script (Adam 1e-4, StepLR 50 / 0.1, 250 epochs, batch 1, divbymaxvol). Its default loss was perceptual (ResNeXt-101, ImageNet weights
+    that have to be downloaded); L1 is the runnable default. Its three motion generators and 50 random slices per volume are replaced
+    by the one motion simulator and the 50 central slices.
+model:
+  arch: centre-ksp-moco
+  pattern: {type: motion, segments: 8, degrees: 3.0, translation: 3.0}
+  loss: l1
+  lr: 1.0e-4
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+  norm: legacy
+data:
+  train: {type: slices, root: DATA/IXI/T1_axial, split_csv: DATA/IXI/split.csv, split: train, mid_n: 50, crop: 256}
+  val: {type: slices, root: DATA/IXI/T1_axial, split_csv: DATA/IXI/split.csv, split: val, mid_n: 50, crop: 256}
+  batch_size: 1
+trainer: {max_epochs: 250, precision: 32, accelerator: auto, devices: 1}

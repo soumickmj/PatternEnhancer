@@ -1,0 +1,19 @@
+# 3D MRI super-resolution from truncated k-space (the centre of k-space, half of it along each axis), noise-aware. Each 64^3
+# patch is degraded as an image of its own; the network gets the sinc-interpolated low-resolution patch. Set the data with
+# --data.train.root=... (volumes, depth first)
+recipe:
+  status: tested
+  setting: {modality: mri, task: sr, dim: 3d, sampling: image, pattern: kspace-truncation, domain: image, dtype: real,
+            coils: single, params: {factor: 2}}
+model:
+  arch: unet3d
+  arch_args: {wf: 5, depth: 3}
+  physics: {type: sr-kspace, img_size: [64, 64, 64], factor: 2}
+  noise: {type: gaussian, snr_db: 40}
+  loss: l1
+  lr: 1.0e-4
+data:
+  train: {type: patches, root: DATA/MRI/train, patch_size: 64, per_volume: 60}
+  val: {type: patches, root: DATA/MRI/val, patch_size: 64, per_volume: 10, fixed: true}
+  batch_size: 4
+trainer: {max_epochs: 50, precision: 16-mixed, accelerator: auto, devices: 1}

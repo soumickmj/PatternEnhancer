@@ -1,0 +1,21 @@
+# 3D Cartesian MRI, noise-aware: 3D ReconResNet on zero-filled patches. The readout is the first axis and fully sampled; the two
+# phase-encode axes share one of 256 fixed Poisson-disc masks. Set the data with --data.train.root=...; the patch size must equal
+# physics.img_size (depth first).
+recipe:
+  status: tested
+  setting: {modality: mri, task: recon, dim: 3d, sampling: cartesian, pattern: poisson, domain: image, dtype: real,
+            coils: single, params: {fraction: 0.25}}
+model:
+  arch: reconresnet
+  arch_args: {is3D: true, starting_nfeatures: 32}
+  physics: {type: cartesian3d, img_size: [32, 128, 128]}
+  pattern: {type: poisson, fraction: 0.25, pool: 256}
+  noise: {type: gaussian, snr_db: 25}
+  loss: l1
+  lr: 1.0e-4
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+data:
+  train: {type: patches, root: DATA/MRI/train, patch_size: [32, 128, 128], per_volume: 8}
+  val: {type: patches, root: DATA/MRI/val, patch_size: [32, 128, 128], per_volume: 2, fixed: true}
+  batch_size: 1
+trainer: {max_epochs: 100, precision: 16-mixed, accelerator: auto, devices: 1, accumulate_grad_batches: 4}

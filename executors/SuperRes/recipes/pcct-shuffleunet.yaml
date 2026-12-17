@@ -1,0 +1,10 @@
+# Stage C: 3D ShuffleUNet from scratch.
+recipe:
+  status: tested
+  base: pcct-unet3d.yaml
+  paper: 10.23919/EUSIPCO54536.2021.9615963
+  setting: {modality: ct, task: sr, dim: 3d, sampling: image, pattern: slice-thickening, domain: image, dtype: real,
+            coils: single, params: {slice_fwhm: 1.6, slice_increment: 1.6}}
+model:
+  arch: shuffleunet
+  arch_args: {d: 3}

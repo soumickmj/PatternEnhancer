@@ -1,0 +1,10 @@
+# Stage A: the floor. Nothing to train: use `patternenhancer pcct zero-shot`.
+recipe:
+  status: experimental
+  base: pcct-unet3d.yaml
+  paper: ""
+  setting: {modality: ct, task: sr, dim: 3d, sampling: image, pattern: slice-thickening, domain: image, dtype: real,
+            coils: single, params: {slice_fwhm: 1.6, slice_increment: 1.6}}
+model:
+  arch: interpolation
+  arch_args: {mode: linear}  # or cubic, lanczos, sinc

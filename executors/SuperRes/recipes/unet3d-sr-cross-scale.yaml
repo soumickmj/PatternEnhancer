@@ -1,0 +1,27 @@
+# One 3D U-Net for several super-resolution factors (2 to 4 per axis), the cross-scale training of Beyond Nyquist, simulated on
+# the fly. Set the data with --data.train.root=... and --data.val.root=...
+recipe:
+  status: tested
+  paper: 10.3390/jimaging10090207
+  setting: {modality: mri, task: sr, dim: 3d, sampling: image, pattern: image-resample, domain: image, dtype: real,
+            params: {factor: [2, 2.5, 3, 3.5, 4]}}
+model:
+  arch: unet3d
+  physics:
+    type: one-of
+    operators:
+      - {type: sr-image, img_size: [64, 64, 64], factor: 2}
+      - {type: sr-image, img_size: [64, 64, 64], factor: 2.5}
+      - {type: sr-image, img_size: [64, 64, 64], factor: 3}
+      - {type: sr-image, img_size: [64, 64, 64], factor: 3.5}
+      - {type: sr-image, img_size: [64, 64, 64], factor: 4}
+  pattern: {type: which, n: 5}
+  noise: {type: gaussian, snr_db: 30}
+  loss: {type: ssim, dim: 3}
+  init: xavier
+  lr: 1.0e-4
+data:
+  train: {type: patches, root: DATA/IXI/T1, split_csv: ixi-t1, patch_size: 64, per_volume: 60}
+  val: {type: patches, root: DATA/IXI/T1, split_csv: ixi-t1, split: val, patch_size: 64, per_volume: 10, fixed: true}
+  batch_size: 1
+trainer: {max_epochs: 50, precision: 16-mixed, accelerator: auto, devices: 1, accumulate_grad_batches: 22}

@@ -1,0 +1,31 @@
+# Complex-valued Fourier PD-Net (10 iterations, 5 primal and 5 dual channels) for MR thermometry (Khatun, Chatterjee et al., Sci Rep 2025): complex L1, 2D Varden 10 %.
+# The data are the authors' own coil-combined complex FLASH images (not public): set --data.train.root=DATA/thermometry/train.
+# Other settings of the paper, with the setting on the card changed too:
+#   2D Varden 25 %: --model.pattern.fraction=0.25 --recipe='{"setting": {"modality": "mri", "task": "recon", "dim": "2d", "sampling": "cartesian", "pattern": "varden2d", "domain": "dual", "dtype": "complex", "coils": "single", "params": {"fraction": 0.25}}}'
+#   1D Varden 25 %: --model.pattern='{"type": "varden1d", "fraction": 0.25}' --recipe='{"setting": {"modality": "mri", "task": "recon", "dim": "2d", "sampling": "cartesian", "pattern": "varden1d", "domain": "dual", "dtype": "complex", "coils": "single", "params": {"fraction": 0.25}}}'
+recipe:
+  status: reproduces-paper
+  paper: 10.1038/s41598-025-96071-x
+  setting: {modality: mri, task: recon, dim: 2d, sampling: cartesian, pattern: varden2d, domain: dual, dtype: complex,
+            coils: single, params: {fraction: 0.1}}
+  notes: >-
+    Not run to the end yet, and the data are private. Targets for 2D Varden 10 %, magnitude / phase SSIM 0.886 / 0.429.
+    The dense centre is the paper's 2.5 % (MRUnder's default is 0.5 %). The paper does not state the iterations and widths; those of the NCC1701 models 3 and 11 are used. The output is complex (the original
+    model 11 returned the magnitude).
+model:
+  arch: fourier-pdnet
+  arch_args: {complex_primal: true}
+  representation: complex
+  physics: {type: cartesian, img_size: [256, 256]}
+  pattern: {type: varden2d, fraction: 0.1, centre: 0.025}
+  legacy: true
+  loss: complex-l1
+  lr: 1.0e-4
+  optimiser_args: {eps: 1.0e-9}
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+  dc: hard
+data:
+  train: {type: slices, root: DATA/thermometry/train, crop: 256}
+  val: {type: slices, root: DATA/thermometry/val, crop: 256}
+  batch_size: 1
+trainer: {max_epochs: 100, precision: 32, accelerator: auto, devices: 1}

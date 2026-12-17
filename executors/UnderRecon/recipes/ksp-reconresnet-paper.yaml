@@ -1,0 +1,26 @@
+# Complex k-space ReconResNet (ISMRM 2021, abstract 1757; NCC1701 model 1), 1D Varden 30 %, IXI T1. Set the data as in
+# reconresnet-paper-varden1d.
+recipe:
+  status: reproduces-paper
+  paper: ISMRM 2021 #1757
+  setting: {modality: mri, task: recon, dim: 2d, sampling: cartesian, pattern: varden1d, domain: kspace, dtype: complex,
+            coils: single, params: {fraction: 0.3}}
+  notes: >-
+    Not run to the end yet. The abstract gives no hyperparameters and no numbers, and the original engine has no branch that builds model ID 1
+    on its own; these are the executor's defaults (L1 loss, Adam 1e-4, StepLR 50 / 0.1) with the epochs of ReconResNet, so this recipe is not a
+    reproduction of anything stated.
+model:
+  arch: ksp-reconresnet  # arch_args: {under_replace: true} trains far better (docs/complex-normalisation.md)
+  physics: {type: cartesian, img_size: [256, 256]}
+  pattern: {type: fixture, name: 1DVarden30}
+  legacy: true
+  loss: l1
+  lr: 1.0e-4
+  optimiser_args: {eps: 1.0e-9}
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+  norm: legacy
+data:
+  train: {type: slices, root: DATA/IXI/T1, split_csv: DATA/IXI/split.csv, split: train, crop: 256}
+  val: {type: slices, root: DATA/IXI/T1, split_csv: DATA/IXI/split.csv, split: val, crop: 256}
+  batch_size: 1
+trainer: {max_epochs: 50, precision: 32, accelerator: auto, devices: 1}

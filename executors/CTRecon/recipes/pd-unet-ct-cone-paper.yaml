@@ -1,0 +1,28 @@
+# PD-UNet for sparse-view cone-beam CT (Ernst, Chatterjee et al., MIDL 2022 short paper): LungCT-Diagnosis (TCIA) volumes resampled to
+# 128^3 (128 mm cubes), 360 views, "Sparse 16" (23 views). Needs CUDA and patternenhancer[cone] (ASTRA, GPLv3). Set the data with
+# --data.train.root=DATA/LungCT/train --data.val.root=DATA/LungCT/val (HU volumes of 128^3: 42 / 9 / 10 subjects). Sparse 8:
+# --model.pattern.every=8 --recipe='{"setting": {"modality": "ct", "task": "recon", "dim": "3d", "sampling": "cone", "pattern": "sparse-view", "domain": "dual", "dtype": "real", "coils": "single", "params": {"sparsity": 8}}}'. `legacy: true`: noise-free, the model's own operator.
+recipe:
+  status: reproduces-paper
+  paper: arXiv 2205.07866
+  setting: {modality: ct, task: recon, dim: 3d, sampling: cone, pattern: sparse-view, domain: dual, dtype: real,
+            coils: single, params: {sparsity: 16}}
+  notes: >-
+    Not run to the end yet. Target at Sparse 16, SSIM 78.76 % and PSNR 27.93 dB (the paper's own SSIM definition). The paper
+    says Adam, its code AdamW (used here). Its flips, rotations and scalings are not available. 4 primal and 5 dual channels and
+    2 iterations are those of the released code; the short paper does not state them.
+model:
+  arch: pd-unet
+  arch_args: {dim: 3, y_norm: zscore-column, image_factor: 0.025394852084501224}
+  physics: {type: ct-cone, geometry: pd-unet-cone}
+  pattern: {type: sparse-view, n_angles: 360, arc: 360, every: 16}
+  legacy: true
+  loss: l1
+  norm: none
+  optimiser: AdamW
+  lr: 1.0e-3
+data:
+  train: {type: patches, root: DATA/LungCT/train, units: mu, patch_size: 128, per_volume: 1}
+  val: {type: patches, root: DATA/LungCT/val, units: mu, patch_size: 128, per_volume: 1, fixed: true}
+  batch_size: 1
+trainer: {max_epochs: 151, precision: 16-mixed, accelerator: auto, devices: 1, accumulate_grad_batches: 16}

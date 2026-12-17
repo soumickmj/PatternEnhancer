@@ -1,0 +1,20 @@
+# Stage D: pretrain on public CT, then adapt to the site's photon-counting CT.
+#   patternenhancer chain --config executors/SuperRes/pcct-chain.yaml --output <folder>
+# Replace DATA/..., and give the calibrated degradation to both stages (physics and noise, see `patternenhancer pcct calibrate`).
+# Use only public sets whose terms allow training (read them: they differ between TCIA collections).
+# The slice distance of both data sets must be the `spacing` of the recipe: resample the public CT first.
+chain:
+  - stage: train
+    config: pcct-unet3d
+    data:
+      train: {type: patches, root: DATA/public-ct/*, split_csv: DATA/public-ct-split.csv, units: hu, patch_size: 64, per_volume: 16}
+      val: {type: patches, root: DATA/public-ct/*, split_csv: DATA/public-ct-split.csv, split: val, units: hu, patch_size: 64,
+            per_volume: 8, fixed: true}
+  - stage: finetune
+    config: pcct-unet3d
+    method: {type: lora, rank: 8}
+    overrides: ["--model.lr=1.0e-5"]
+    data:
+      train: {type: patches, root: DATA/series/*, split_csv: DATA/cohort/splits.csv, units: hu, patch_size: 64, per_volume: 16}
+      val: {type: patches, root: DATA/series/*, split_csv: DATA/cohort/splits.csv, split: val, units: hu, patch_size: 64,
+            per_volume: 8, fixed: true}

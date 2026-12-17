@@ -1,0 +1,64 @@
+# fourier-pdnet-2d-cartesian-complex, shrunk to run in seconds on phantoms (sizes, widths and the pattern are made small).
+# The recipe: head is unchanged, so the card of a weight trained with this file names the full-size setting, not the shrunk one.
+# Throw these weights away, and never put them on PATTERNENHANCER_WEIGHTS_PATH. For real work: patternenhancer train --config fourier-pdnet-2d-cartesian-complex
+recipe:
+  status: tested
+  setting:
+    modality: mri
+    task: recon
+    dim: 2d
+    sampling: cartesian
+    pattern: varden1d
+    domain: dual
+    dtype: complex
+    coils: single
+    params:
+      fraction: 0.25
+  notes: Phase is synthetic unless the data are complex.
+model:
+  arch: fourier-pdnet
+  arch_args:
+    complex_primal: true
+    n_primary: 2
+    n_dual: 2
+    n_iterations: 2
+  representation: complex
+  physics:
+    type: cartesian
+    img_size:
+    - 24
+    - 24
+  pattern:
+    type: varden1d
+    fraction: 0.5
+  noise:
+    type: gaussian
+    snr_db: 25
+  phase: {}
+  loss: complex-l1
+  dc: soft
+  lr: 0.003
+  optimiser_args: null
+  scheduler: null
+data:
+  train:
+    type: phantom
+    size: &id001
+    - 24
+    - 24
+    length: 4
+  val:
+    type: phantom
+    size: *id001
+    length: 2
+    seed: 1
+  batch_size: 2
+trainer:
+  max_epochs: 6
+  accelerator: cpu
+  devices: 1
+  precision: 32
+  logger: false
+  enable_progress_bar: false
+  enable_model_summary: false
+  log_every_n_steps: 1

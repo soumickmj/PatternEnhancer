@@ -1,0 +1,74 @@
+Bootstrap: docker
+From: python:3.12-slim
+
+# The slim image, built without Docker. From the repository root:
+#   uv build --wheel && apptainer build patternenhancer-slim.sif containers/patternenhancer.def
+# `containers/build.sh slim` does both. The full image (weights, offline) adds patternenhancer-full.def to this one: `build.sh full`.
+
+%files
+    containers/requirements.lock /opt/patternenhancer/requirements.lock
+    containers/ASTRA-NOTICE.md /opt/patternenhancer/docs/ASTRA-NOTICE.md
+    LICENSE /opt/patternenhancer/docs/LICENSE
+    NOTICE /opt/patternenhancer/docs/NOTICE
+    dist/patternenhancer-*.whl /opt/patternenhancer/
+
+%post
+    export PIP_NO_CACHE_DIR=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+    mkdir /opt/tmp && export TMPDIR=/opt/tmp  # /tmp is the one of the host here, often too small for torch
+    apt-get update && apt-get install -y --no-install-recommends libgomp1 && rm -rf /var/lib/apt/lists/*
+    pip install --require-hashes -r /opt/patternenhancer/requirements.lock
+    pip install --no-deps /opt/patternenhancer/patternenhancer-*.whl
+    rm /opt/patternenhancer/*.whl
+    rm -rf /opt/tmp
+    mkdir -p /opt/patternenhancer/weights /work
+    chmod -R a+rX /opt/patternenhancer  # files keep the modes of the host; a setuid Singularity reads them as another user
+
+%environment
+    export PATTERNENHANCER_WEIGHTS=/opt/patternenhancer/weights
+    export GRADIO_ANALYTICS_ENABLED=False HF_HUB_DISABLE_TELEMETRY=1 DO_NOT_TRACK=1 ANONYMIZED_TELEMETRY=False
+    export MPLCONFIGDIR=${TMPDIR:-/tmp}/mpl
+    # logs and checkpoints go to the working directory: run with --bind <host folder>:/work --pwd /work
+
+%runscript
+    if [ "$#" -eq 0 ]; then
+        exec patternenhancer list
+    fi
+    exec patternenhancer "$@"
+
+%apprun infer
+    exec patternenhancer infer "$@"
+
+%apprun train
+    exec patternenhancer train "$@"
+
+%apprun finetune
+    exec patternenhancer finetune "$@"
+
+%apprun simulate
+    exec patternenhancer simulate "$@"
+
+%apprun list
+    exec patternenhancer list "$@"
+
+%apprun evaluate
+    exec patternenhancer evaluate "$@"
+
+%labels
+    Author Soumick Chatterjee
+    Version 0.1.0
+    License Apache-2.0 (GPL-3.0 for the bundled ASTRA Toolbox, see /opt/patternenhancer/docs/ASTRA-NOTICE.md)
+    Usage Research use only. Not a medical device.
+
+%help
+    PatternEnhancer: undersampled MRI and CT reconstruction and super-resolution.
+    RESEARCH USE ONLY. Not a medical device; not for diagnosis or treatment decisions.
+
+    apptainer run --nv --bind /data:/data,/out:/work patternenhancer.sif infer --weight <id> --input /data/x.nii.gz --output /work
+    apptainer run --app list|infer|train|finetune|simulate|evaluate patternenhancer.sif [options]
+    apptainer run patternenhancer.sif            (no arguments: shows `patternenhancer list`)
+
+    Logs and checkpoints are written to the working directory: bind a host folder and use --pwd /work.
+    full image: every weight is inside, in /opt/patternenhancer/weights; nothing is downloaded.
+    slim image: no weights. Each is downloaded from Hugging Face at its first use and kept in ~/.cache/patternenhancer. For another
+    folder, or with --containall / --no-home, add: --bind <host folder>:/cache --env PATTERNENHANCER_CACHE=/cache
+    Cone-beam CT uses ASTRA Toolbox 2.5.0 (GPLv3): /opt/patternenhancer/docs/ASTRA-NOTICE.md.

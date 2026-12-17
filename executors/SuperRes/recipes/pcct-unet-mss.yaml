@@ -1,0 +1,9 @@
+# Stage C: UNetMSS, the multi-scale supervised 3D U-Net of Beyond Nyquist, from scratch.
+recipe:
+  status: tested
+  base: pcct-unet3d.yaml
+  paper: 10.3390/jimaging10090207
+  setting: {modality: ct, task: sr, dim: 3d, sampling: image, pattern: slice-thickening, domain: image, dtype: real,
+            coils: single, params: {slice_fwhm: 1.6, slice_increment: 1.6}}
+model:
+  arch: unet-mss

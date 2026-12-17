@@ -1,0 +1,29 @@
+# PD-UNet, parallel beam (Ernst, Chatterjee et al., Neural Netw 2023), CT Lymph Nodes (TCIA), 180 views over 180 degrees (appendix A.1), "Sparse 4": every 4th of the 180 views.
+# Set the data with --data.train.root=DATA/CTLymphNodes/train --data.val.root=DATA/CTLymphNodes/val (volumes in HU, 16 / 4 / 8
+# subjects train / val / test, central 200 slices; the paper sinc-interpolated 512x512 to 256x256, this resizes bilinearly).
+# Sparse 8 or 16: --model.pattern.every=8 --recipe='{"setting": {"modality": "ct", "task": "recon", "dim": "2d", "sampling": "parallel", "pattern": "sparse-view", "domain": "dual", "dtype": "real", "coils": "single", "params": {"sparsity": 8}}}' (one recipe for all sparsities).
+# `legacy: true`: the paper's noise-free data from the model's own operator. The images are divided by the paper's 99th percentile of the
+# gray values (image_factor, attenuation in 1/mm). The random rotation of its training step is not available.
+recipe:
+  status: reproduces-paper
+  paper: 10.1016/j.neunet.2023.08.004
+  setting: {modality: ct, task: recon, dim: 2d, sampling: parallel, pattern: sparse-view, domain: dual, dtype: real,
+            coils: single, params: {sparsity: 4}}
+  notes: >-
+    Not run to the end yet. Target SSIM Sparse 4 / 8 / 16: 0.976 / 0.944 / 0.899 (retrained, noise-free).
+    Batch 16 with 2 accumulated batches is the effective batch of 32; the original used mixed precision.
+model:
+  arch: pd-unet
+  arch_args: {image_factor: 0.025394852084501224}
+  physics: {type: ct-parallel, geometry: pd-unet-parallel}
+  pattern: {type: sparse-view, n_angles: 180, arc: 180, every: 4}
+  legacy: true
+  loss: l1
+  norm: none
+  lr: 1.0e-3
+  scheduler: {type: CosineAnnealingLR, T_max: 151}
+data:
+  train: {type: slices, root: DATA/CTLymphNodes/train, units: mu, mid_n: 200, size: 256}
+  val: {type: slices, root: DATA/CTLymphNodes/val, units: mu, mid_n: 200, size: 256}
+  batch_size: 16
+trainer: {max_epochs: 151, precision: 16-mixed, accelerator: auto, devices: 1, accumulate_grad_batches: 2}

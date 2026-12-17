@@ -1,0 +1,3 @@
+# CUDA 12.6 wheels from https://download.pytorch.org/whl/cu126, matching the working development environment
+torch==2.14.1+cu126
+torchvision==0.29.1+cu126

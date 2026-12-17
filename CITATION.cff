@@ -1,0 +1,293 @@
+cff-version: 1.2.0
+message: If you use this software, please cite the software and the paper of the model you use. The references list those
+  papers.
+title: PatternEnhancer
+type: software
+authors:
+- family-names: Chatterjee
+  given-names: Soumick
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-17
+repository-code: https://github.com/soumickmj/PatternEnhancer
+url: https://patternenhancer.readthedocs.io
+abstract: Unified undersampled reconstruction and super-resolution for MRI and CT. Research use only. Not a medical device.
+keywords:
+- MRI
+- CT
+- image reconstruction
+- super-resolution
+- deep learning
+- research software
+references:
+- type: article
+  title: 'Beyond Nyquist: A Comparative Analysis of 3D Deep Learning Models Enhancing MRI Resolution'
+  authors:
+  - family-names: Chatterjee
+    given-names: Soumick
+  - family-names: Sciarra
+    given-names: Alessandro
+  - family-names: Dünnwald
+    given-names: Max
+  - family-names: Ashoka
+    given-names: Anitha Bhat Talagini
+  - family-names: Vasudeva
+    given-names: Mayura Gurjar Cheepinahalli
+  - family-names: Saravanan
+    given-names: Shudarsan
+  - family-names: Sambandham
+    given-names: Venkatesh Thirugnana
+  - family-names: Tummala
+    given-names: Pavan
+  - family-names: Oeltze-Jafra
+    given-names: Steffen
+  - family-names: Speck
+    given-names: Oliver
+  - family-names: Nürnberger
+    given-names: Andreas
+  year: 2024
+  journal: Journal of Imaging
+  volume: 10
+  issue: 9
+  start: 207
+  doi: 10.3390/jimaging10090207
+- type: conference-paper
+  title: 'Complex Network for Complex Problems: A comparative study of CNN and Complex-valued CNN'
+  authors:
+  - family-names: Chatterjee
+    given-names: Soumick
+  - family-names: Tummala
+    given-names: Pavan
+  - family-names: Speck
+    given-names: Oliver
+  - family-names: Nürnberger
+    given-names: Andreas
+  year: 2022
+  collection-title: 2022 IEEE 5th International Conference on Image Processing Applications and Systems (IPAS)
+  doi: 10.1109/IPAS55744.2022.10053060
+- type: article
+  title: 'DDoS-UNet: Incorporating Temporal Information Using Dynamic Dual-Channel UNet for Enhancing Super-Resolution of
+    Dynamic MRI'
+  authors:
+  - family-names: Chatterjee
+    given-names: Soumick
+  - family-names: Sarasaen
+    given-names: Chompunuch
+  - family-names: Rose
+    given-names: Georg
+  - family-names: Nürnberger
+    given-names: Andreas
+  - family-names: Speck
+    given-names: Oliver
+  year: 2024
+  journal: IEEE Access
+  volume: 12
+  start: 99122
+  end: 99136
+  doi: 10.1109/ACCESS.2024.3427674
+  url: https://arxiv.org/abs/2202.05355
+- type: article
+  title: Fine-tuning deep learning model parameters for improved super-resolution of dynamic MRI with prior-knowledge
+  authors:
+  - family-names: Sarasaen
+    given-names: Chompunuch
+  - family-names: Chatterjee
+    given-names: Soumick
+  - family-names: Breitkopf
+    given-names: Mario
+  - family-names: Rose
+    given-names: Georg
+  - family-names: Nürnberger
+    given-names: Andreas
+  - family-names: Speck
+    given-names: Oliver
+  year: 2021
+  journal: Artificial Intelligence in Medicine
+  volume: 121
+  start: 102196
+  doi: 10.1016/j.artmed.2021.102196
+  url: https://arxiv.org/abs/2102.02711
+- type: article
+  title: Complex-valued neural networks to speed-up MR thermometry during hyperthermia using Fourier PD and PDUNet
+  authors:
+  - family-names: Khatun
+    given-names: Rupali
+  - family-names: Chatterjee
+    given-names: Soumick
+  - family-names: Bert
+    given-names: Christoph
+  - family-names: Wadepohl
+    given-names: Martin
+  - family-names: Ott
+    given-names: Oliver J.
+  - family-names: Semrau
+    given-names: Sabine
+  - family-names: Fietkau
+    given-names: Rainer
+  - family-names: Nürnberger
+    given-names: Andreas
+  - family-names: Gaipl
+    given-names: Udo S.
+  - family-names: Frey
+    given-names: Benjamin
+  year: 2025
+  journal: Scientific Reports
+  volume: 15
+  start: 11765
+  doi: 10.1038/s41598-025-96071-x
+  url: https://arxiv.org/abs/2310.01073
+- type: conference-paper
+  title: Primal-Dual UNet for Sparse View Cone Beam Computed Tomography Volume Reconstruction
+  authors:
+  - family-names: Ernst
+    given-names: Philipp
+  - family-names: Chatterjee
+    given-names: Soumick
+  - family-names: Rose
+    given-names: Georg
+  - family-names: Nürnberger
+    given-names: Andreas
+  year: 2022
+  collection-title: Medical Imaging with Deep Learning (MIDL) 2022, short paper
+  url: https://arxiv.org/abs/2205.07866
+- type: article
+  title: Sinogram upsampling using Primal–Dual UNet for undersampled CT and radial MRI reconstruction
+  authors:
+  - family-names: Ernst
+    given-names: Philipp
+  - family-names: Chatterjee
+    given-names: Soumick
+  - family-names: Rose
+    given-names: Georg
+  - family-names: Speck
+    given-names: Oliver
+  - family-names: Nürnberger
+    given-names: Andreas
+  year: 2023
+  journal: Neural Networks
+  volume: 166
+  start: 704
+  end: 721
+  doi: 10.1016/j.neunet.2023.08.004
+  url: https://arxiv.org/abs/2112.13443
+- type: article
+  title: 'ReconResNet: Regularised residual learning for MR image reconstruction of Undersampled Cartesian and Radial data'
+  authors:
+  - family-names: Chatterjee
+    given-names: Soumick
+  - family-names: Breitkopf
+    given-names: Mario
+  - family-names: Sarasaen
+    given-names: Chompunuch
+  - family-names: Yassin
+    given-names: Hadya
+  - family-names: Rose
+    given-names: Georg
+  - family-names: Nürnberger
+    given-names: Andreas
+  - family-names: Speck
+    given-names: Oliver
+  year: 2022
+  journal: Computers in Biology and Medicine
+  volume: 143
+  start: 105321
+  doi: 10.1016/j.compbiomed.2022.105321
+  url: https://arxiv.org/abs/2103.09203
+- type: conference-paper
+  title: Retrospective Motion Correction of MR Images using Prior-Assisted Deep Learning
+  authors:
+  - family-names: Chatterjee
+    given-names: Soumick
+  - family-names: Sciarra
+    given-names: Alessandro
+  - family-names: Dünnwald
+    given-names: Max
+  - family-names: Oeltze-Jafra
+    given-names: Steffen
+  - family-names: Nürnberger
+    given-names: Andreas
+  - family-names: Speck
+    given-names: Oliver
+  year: 2020
+  collection-title: Medical Imaging meets NeurIPS Workshop, 34th Conference on Neural Information Processing Systems (NeurIPS
+    2020)
+  url: https://arxiv.org/abs/2011.14134
+- type: conference-paper
+  title: 'ShuffleUNet: Super resolution of diffusion-weighted MRIs using deep learning'
+  authors:
+  - family-names: Chatterjee
+    given-names: Soumick
+  - family-names: Sciarra
+    given-names: Alessandro
+  - family-names: Dünnwald
+    given-names: Max
+  - family-names: Mushunuri
+    given-names: Raghava Vinaykanth
+  - family-names: Podishetti
+    given-names: Ranadheer
+  - family-names: Rao
+    given-names: Rajatha Nagaraja
+  - family-names: Gopinath
+    given-names: Geetha Doddapaneni
+  - family-names: Oeltze-Jafra
+    given-names: Steffen
+  - family-names: Speck
+    given-names: Oliver
+  - family-names: Nürnberger
+    given-names: Andreas
+  year: 2021
+  collection-title: EUSIPCO 2021
+  start: 940
+  end: 944
+  doi: 10.23919/EUSIPCO54536.2021.9615963
+- type: generic
+  title: 'DeepInverse: a Python package for solving imaging inverse problems with deep learning'
+  authors:
+  - family-names: Tachella
+    given-names: Julián
+  - family-names: Terris
+    given-names: Matthieu
+  - family-names: Hurault
+    given-names: Samuel
+  year: 2025
+  url: https://arxiv.org/abs/2505.20160
+  notes: 'Author list shortened: see the arXiv page.'
+- type: article
+  title: Plug-and-Play Image Restoration with Deep Denoiser Prior
+  authors:
+  - family-names: Zhang
+    given-names: Kai
+  - family-names: Li
+    given-names: Yawei
+  - family-names: Zuo
+    given-names: Wangmeng
+  - family-names: Zhang
+    given-names: Lei
+  - family-names: Van Gool
+    given-names: Luc
+  - family-names: Timofte
+    given-names: Radu
+  year: 2021
+  journal: IEEE Transactions on Pattern Analysis and Machine Intelligence
+  doi: 10.1109/TPAMI.2021.3088914
+  url: https://arxiv.org/abs/2008.13751
+- type: conference-paper
+  title: Denoising Diffusion Models for Plug-and-Play Image Restoration
+  authors:
+  - family-names: Zhu
+    given-names: Yuanzhi
+  - family-names: Zhang
+    given-names: Kai
+  - family-names: Liang
+    given-names: Jingyun
+  - family-names: Cao
+    given-names: Jiezhang
+  - family-names: Wen
+    given-names: Bihan
+  - family-names: Timofte
+    given-names: Radu
+  - family-names: Van Gool
+    given-names: Luc
+  year: 2023
+  collection-title: IEEE/CVF Conference on Computer Vision and Pattern Recognition Workshops (CVPRW)
+  doi: 10.1109/CVPRW59228.2023.00129

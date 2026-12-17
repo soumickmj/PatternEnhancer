@@ -1,0 +1,29 @@
+# DDoS-UNet (Chatterjee, Sarasaen et al., IEEE Access 2024): dual-channel 3D U-Net that gets the low-resolution current time point and the
+# previous one, trained on whole volumes. Training dynamics are synthetic: each static CHAOS T1-dual volume is deformed recursively (TorchIO
+# elastic, 5 control points, up to 5-20-20 mm) into 25 time points. 6.25 % of k-space (centre 25 % of each in-plane axis), Adam 1e-4,
+# 100 epochs, batch 1. Set --data.train.root=DATA/CHAOS/train and --data.val.root=DATA/CHAOS/val (the split was 70:30 of 80 volumes);
+# physics.img_size must be the matrix of those volumes, depth first (crop or pad them to one size first). 10 % or 4 %:
+# --model.physics.fraction=0.04 --recipe='{"setting": {"modality": "mri", "task": "sr", "dim": "3d+t", "sampling": "image", "pattern": "kspace-truncation", "domain": "image", "dtype": "real", "coils": "single", "params": {"fraction": 0.04, "anatomy": "abdomen"}}}'.
+recipe:
+  status: reproduces-paper
+  paper: 10.1109/ACCESS.2024.3427674
+  setting: {modality: mri, task: sr, dim: 3d+t, sampling: image, pattern: kspace-truncation, domain: image, dtype: real,
+            coils: single, params: {fraction: 0.0625, anatomy: abdomen}}
+  notes: >-
+    Not run to the end yet, and the 5 volunteers it was tested on are private. Target SSIM at 10 / 6.25 / 4 %: 0.980 / 0.967 / 0.951.
+    The paper's perceptual loss needs a backbone that exists nowhere, so L1 is the runnable default (see ftdyn-unet3d-paper). It needs a
+    32 GB GPU for whole volumes. The first time point of a series has the static scan as its prior; training uses the fully sampled
+    previous time point.
+model:
+  arch: ddos-unet
+  arch_args: {depth: 3, wf: 6, padding: true}
+  physics: {type: sr-kspace, img_size: [40, 256, 256], fraction: 0.0625, axes: [-2, -1], legacy_scale: true, mode: trilinear}
+  legacy: true
+  loss: l1
+  lr: 1.0e-4
+  norm: legacy
+data:
+  train: {type: dynamic, root: DATA/CHAOS/train, synthetic: true}
+  val: {type: dynamic, root: DATA/CHAOS/val, synthetic: true, fixed: true}
+  batch_size: 1
+trainer: {max_epochs: 100, precision: 16-mixed, accelerator: auto, devices: 1}

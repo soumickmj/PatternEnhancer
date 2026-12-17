@@ -1,0 +1,31 @@
+# ReconResNet (Chatterjee et al., Comput Biol Med 2022): 1D variable-density Cartesian, IXI T1, whole volumes (50 epochs).
+# Set the data with --data.train.root=DATA/IXI/T1 --data.val.root=DATA/IXI/T1 and --data.train.split_csv=<the 100/100/100 split of
+# the paper> (the splits in Cargo/splits are those of Beyond Nyquist). `legacy: true`: the paper's noise-free, same-operator data.
+# Other settings of the paper (the weight card records `recipe.setting`, so give it with the override):
+#   central slices 61-90: --data.train.slices=[60,90] --data.val.slices=[60,90] --trainer.max_epochs=100
+#   single slice 50:      --data.train.slices=[50,51] --data.val.slices=[50,51] --trainer.max_epochs=200
+#   15 %, 10 %, 5 %:      --model.pattern.name=1DVarden15 --recipe='{"setting": {"modality": "mri", "task": "recon", "dim": "2d", "sampling": "cartesian", "pattern": "varden1d", "domain": "image", "dtype": "real", "coils": "single", "params": {"fraction": 0.15}}}'
+recipe:
+  status: reproduces-paper
+  paper: 10.1016/j.compbiomed.2022.105321
+  setting: {modality: mri, task: recon, dim: 2d, sampling: cartesian, pattern: varden1d, domain: image, dtype: real,
+            coils: single, params: {fraction: 0.3}}
+  notes: >-
+    Not run to the end yet. Target SSIM 0.990 (IXI 3T volumes) and 0.986 (OASIS). Hard data consistency is applied at inference only,
+    as in the paper. The paper's Adam betas are the defaults; its code adds dropout 0.2 and instance normalisation, which are the model defaults.
+model:
+  arch: reconresnet
+  physics: {type: cartesian, img_size: [256, 256]}
+  pattern: {type: fixture, name: 1DVarden30}
+  legacy: true
+  loss: ssim
+  lr: 1.0e-4
+  optimiser_args: {eps: 1.0e-9}
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+  norm: legacy
+  dc: hard
+data:
+  train: {type: slices, root: DATA/IXI/T1, split_csv: DATA/IXI/split.csv, split: train, crop: 256}
+  val: {type: slices, root: DATA/IXI/T1, split_csv: DATA/IXI/split.csv, split: val, crop: 256}
+  batch_size: 1
+trainer: {max_epochs: 50, precision: 16-mixed, accelerator: auto, devices: 1}

@@ -1,0 +1,31 @@
+# RRDB (Beyond Nyquist, Chatterjee et al., J Imaging 2024): IXI T1, factor 2 per axis (8x fewer voxels), 64^3 patches, 60 per volume,
+# SSIM3D loss, Adam 1e-4 with ReduceLROnPlateau (patience 3), effective batch 22, 50 epochs.
+# The inputs are the paper's own precomputed low-resolution volumes with the file names of the originals (fslpy resampling, sinc-interpolated back to their grid). `patternenhancer
+# simulate` writes HDF5 samples for the `measurements` dataset, not such folders. To simulate on the fly instead, set `data.train.type=patches`
+# and `data.train.root=<the originals>` (same for val, no `input`): the `physics` block, sized to one patch, then degrades each patch as an
+# image of its own, which is not what the paper did to the whole volume.
+# Set --data.train.input=DATA/IXI/T1_x2 --data.train.gt=DATA/IXI/T1 (the same for val); the split is that of the paper (Cargo/splits/ixi-t1.csv).
+# Factors 2.5, 3, 3.5, 4: use the volumes of that factor and say so in the card:
+#   --model.physics.factor=3 --data.train.input=DATA/IXI/T1_x3 --data.val.input=DATA/IXI/T1_x3 --recipe='{"setting": {"modality": "mri", "task": "sr", "dim": "3d", "sampling": "image", "pattern": "image-resample", "domain": "image", "dtype": "real", "coils": "single", "params": {"factor": 3}}}'
+# A model for several factors at once (the paper's "generic" ones): recipe unet3d-sr-cross-scale.
+recipe:
+  status: reproduces-paper
+  paper: 10.3390/jimaging10090207
+  setting: {modality: mri, task: sr, dim: 3d, sampling: image, pattern: image-resample, domain: image, dtype: real,
+            coils: single, params: {factor: 2}}
+  notes: >-
+    Not run to the end yet. Target SSIM at factor 2 (IXI T1): 0.95.  The paper's loop did not step the weights (codebase map); this engine does.
+    Effective batch 22 is 1 sample times 22 accumulated batches.
+model:
+  arch: rrdb
+  physics: {type: sr-image, img_size: [64, 64, 64], factor: 2}
+  legacy: true
+  loss: ssim3d-legacy
+  init: xavier
+  lr: 1.0e-4
+  scheduler: {type: ReduceLROnPlateau, patience: 3}
+data:
+  train: {type: pairs, input: DATA/IXI/T1_x2, gt: DATA/IXI/T1, mode: patches, patch_size: 64, per_volume: 60, split_csv: ixi-t1, split: train}
+  val: {type: pairs, input: DATA/IXI/T1_x2, gt: DATA/IXI/T1, mode: patches, patch_size: 64, per_volume: 10, fixed: true, split_csv: ixi-t1, split: val}
+  batch_size: 1
+trainer: {max_epochs: 50, precision: 16-mixed, accelerator: auto, devices: 1, accumulate_grad_batches: 22}

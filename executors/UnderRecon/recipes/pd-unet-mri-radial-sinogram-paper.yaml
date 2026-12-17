@@ -1,0 +1,28 @@
+# PD-UNet on radial MRI as parallel-beam sinograms (Ernst, Chatterjee et al., Neural Netw 2023): IXI T1, 512 spokes fully sampled,
+# every 8th kept (64 spokes, "Sparse 8"), 256x256 magnitude images, 363 detector pixels. Set the data with
+# --data.train.root=DATA/IXI/T1 and --data.train.split_csv=<the 100/35/50 split of the paper> (30 central slices of each volume), likewise
+# --data.val.*; CHAOS: --data.train.root=DATA/CHAOS without --data.train.mid_n. The paper divided the images by the 99th percentile of the
+# data set; compute it and give it with --model.arch_args.image_factor=<value> (the default 1 leaves the images alone).
+# Sparse 16: --model.physics.spokes=32 --recipe='{"setting": {"modality": "mri", "task": "recon", "dim": "2d", "sampling": "radial", "pattern": "equidistant", "domain": "dual", "dtype": "real", "coils": "single", "params": {"spokes": 32, "sparsity": 16}}}'.
+recipe:
+  status: reproduces-paper
+  paper: 10.1016/j.neunet.2023.08.004
+  setting: {modality: mri, task: recon, dim: 2d, sampling: radial, pattern: equidistant, domain: dual, dtype: real,
+            coils: single, params: {spokes: 64, sparsity: 8}}
+  notes: >-
+    Not run to the end yet. Targets, Sparse 8 / 16, SSIM IXI 0.965 / 0.903, CHAOS 0.986 / 0.957. The paper's sinograms came from
+    PyNUFFT and a half-pixel shift; the operator here is exact. Its random-rotation augmentation is not available. The effective batch
+    of 32 is 16 times 2 accumulated. image_factor is the paper's 99th percentile, which is not given for MRI.
+model:
+  arch: pd-unet
+  physics: {type: radial-sinogram, img_size: [256, 256], spokes: 64}
+  legacy: true
+  loss: l1
+  norm: none
+  lr: 1.0e-3
+  scheduler: {type: CosineAnnealingLR, T_max: 151}
+data:
+  train: {type: slices, root: DATA/IXI/T1, split_csv: DATA/IXI/split.csv, split: train, mid_n: 30, crop: 256}
+  val: {type: slices, root: DATA/IXI/T1, split_csv: DATA/IXI/split.csv, split: val, mid_n: 30, crop: 256}
+  batch_size: 16
+trainer: {max_epochs: 151, precision: 16-mixed, accelerator: auto, devices: 1, accumulate_grad_batches: 2}

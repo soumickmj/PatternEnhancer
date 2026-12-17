@@ -1,0 +1,364 @@
+# Reproduction targets: the numbers of the papers in CITATION.cff.
+# Tolerance, fixed before any run: within 0.005 where original weights exist, within one reported SD where retrained.
+# Every row starts as "not run"; TenForward/reproduction.py fills `observed` and `status` from `patternenhancer evaluate` CSVs.
+# ssim_definition: a key of Engineering.metrics.LEGACY_SSIM, or null when the paper's definition is still to be confirmed.
+- id: reconresnet-oasis-volumes-varden1d-30-ssim
+  paper: ReconResNet (CBM 2022)
+  setting: OASIS volumes
+  condition: Varden1D 30%
+  metric: ssim
+  target: 0.986
+  weights: IXI and DS6 weights exist; OASIS ones not found
+  tolerance:
+    abs: 0.005
+  ssim_definition: null
+  note: definition to confirm from the paper
+  status: not run
+  observed: null
+- id: reconresnet-oasis-volumes-radial-60-spokes-ssim
+  paper: ReconResNet (CBM 2022)
+  setting: OASIS volumes
+  condition: radial 60 spokes
+  metric: ssim
+  target: 0.981
+  weights: IXI and DS6 weights exist; OASIS ones not found
+  tolerance:
+    abs: 0.005
+  ssim_definition: null
+  note: definition to confirm from the paper
+  status: not run
+  observed: null
+- id: reconresnet-oasis-volumes-radial-30-spokes-ssim
+  paper: ReconResNet (CBM 2022)
+  setting: OASIS volumes
+  condition: radial 30 spokes
+  metric: ssim
+  target: 0.947
+  weights: IXI and DS6 weights exist; OASIS ones not found
+  tolerance:
+    abs: 0.005
+  ssim_definition: null
+  note: definition to confirm from the paper
+  status: not run
+  observed: null
+- id: reconresnet-ixi-3t-whole-volume-1d-30-ssim
+  paper: ReconResNet (CBM 2022)
+  setting: IXI 3T whole volume
+  condition: 1D 30%
+  metric: ssim
+  target: 0.99
+  weights: published (IXIT1HH)
+  tolerance:
+    abs: 0.005
+  ssim_definition: null
+  note: published weights, 100 random local IXI HH volumes (14 Dec 2026, SD 0.006), noise-free legacy simulation, no data
+    consistency, SSIM of NCC1701 calc_metircs on whole volumes. The paper's test split is not known.
+  status: not met
+  observed: 0.9826
+- id: reconresnet-ixi-3t-whole-volume-1d-15-ssim
+  paper: ReconResNet (CBM 2022)
+  setting: IXI 3T whole volume
+  condition: 1D 15%
+  metric: ssim
+  target: 0.983
+  weights: published (IXIT1HH)
+  tolerance:
+    abs: 0.005
+  ssim_definition: null
+  note: published weights, 100 random local IXI HH volumes (14 Dec 2026, SD 0.0097), noise-free legacy simulation, no data
+    consistency, SSIM of NCC1701 calc_metircs on whole volumes. The paper's test split is not known.
+  status: not met
+  observed: 0.9684
+- id: reconresnet-ixi-3t-whole-volume-radial-60-spokes-ssim
+  paper: ReconResNet (CBM 2022)
+  setting: IXI 3T whole volume
+  condition: radial 60 spokes
+  metric: ssim
+  target: 0.989
+  weights: published (IXIT1HH)
+  tolerance:
+    abs: 0.005
+  ssim_definition: null
+  note: published weights, 100 random local IXI HH volumes (14 Dec 2026, SD 0.0068), noise-free legacy simulation, no data
+    consistency, SSIM of NCC1701 calc_metircs on whole volumes. The paper's test split is not known.
+  status: not met
+  observed: 0.9733
+- id: pd-unet-ct-fan-beam-sparse-4-ssim
+  paper: PD-UNet (Neural Networks 2023)
+  setting: CT fan beam
+  condition: sparse 4
+  metric: ssim
+  target: 0.985
+  weights: Retrain (legacy, noise-free)
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: pdunet
+  note: pd-unet-ct utilities/save_recons.py computes SSIM like pd-unet-mri
+  status: not run
+  observed: null
+- id: pd-unet-ct-fan-beam-sparse-8-ssim
+  paper: PD-UNet (Neural Networks 2023)
+  setting: CT fan beam
+  condition: sparse 8
+  metric: ssim
+  target: 0.966
+  weights: Retrain (legacy, noise-free)
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: pdunet
+  note: pd-unet-ct utilities/save_recons.py computes SSIM like pd-unet-mri
+  status: not run
+  observed: null
+- id: pd-unet-ct-fan-beam-sparse-16-ssim
+  paper: PD-UNet (Neural Networks 2023)
+  setting: CT fan beam
+  condition: sparse 16
+  metric: ssim
+  target: 0.932
+  weights: Retrain (legacy, noise-free)
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: pdunet
+  note: pd-unet-ct utilities/save_recons.py computes SSIM like pd-unet-mri
+  status: not run
+  observed: null
+- id: pd-unet-ixi-radial-sparse-8-ssim
+  paper: PD-UNet (Neural Networks 2023)
+  setting: IXI radial
+  condition: sparse 8
+  metric: ssim
+  target: 0.965
+  weights: Retrain
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: pdunet
+  note: ''
+  status: not run
+  observed: null
+- id: pd-unet-ixi-radial-sparse-16-ssim
+  paper: PD-UNet (Neural Networks 2023)
+  setting: IXI radial
+  condition: sparse 16
+  metric: ssim
+  target: 0.903
+  weights: Retrain
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: pdunet
+  note: ''
+  status: not run
+  observed: null
+- id: pd-unet-chaos-radial-sparse-8-ssim
+  paper: PD-UNet (Neural Networks 2023)
+  setting: CHAOS radial
+  condition: sparse 8
+  metric: ssim
+  target: 0.986
+  weights: Retrain
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: pdunet
+  note: ''
+  status: not run
+  observed: null
+- id: pd-unet-chaos-radial-sparse-16-ssim
+  paper: PD-UNet (Neural Networks 2023)
+  setting: CHAOS radial
+  condition: sparse 16
+  metric: ssim
+  target: 0.957
+  weights: Retrain
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: pdunet
+  note: ''
+  status: not run
+  observed: null
+- id: pd-unet-cone-beam-cone-beam-sparse-16-ssim
+  paper: PD-UNet cone-beam (MIDL 2022)
+  setting: cone-beam
+  condition: sparse 16
+  metric: ssim
+  target: 0.7876
+  weights: Needs private data
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: conebeam
+  note: paper reports 78.76 %
+  status: not run
+  observed: null
+- id: pd-unet-cone-beam-cone-beam-sparse-16-psnr
+  paper: PD-UNet cone-beam (MIDL 2022)
+  setting: cone-beam
+  condition: sparse 16
+  metric: psnr
+  target: 27.93
+  weights: Needs private data
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: conebeam
+  note: dB; tolerance is in dB, not SSIM
+  status: not run
+  observed: null
+- id: fourier-pd-2d-varden-10-magnitude-mag-ssim
+  paper: Fourier-PD (Sci Rep 2025)
+  setting: 2D Varden 10%, magnitude
+  condition: ''
+  metric: mag_ssim
+  target: 0.886
+  weights: Needs private data
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: null
+  note: definition to confirm from the paper
+  status: not run
+  observed: null
+- id: fourier-pd-2d-varden-10-phase-phase-ssim
+  paper: Fourier-PD (Sci Rep 2025)
+  setting: 2D Varden 10%, phase
+  condition: ''
+  metric: phase_ssim
+  target: 0.429
+  weights: Needs private data
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: null
+  note: definition to confirm from the paper
+  status: not run
+  observed: null
+- id: ftdyn-chaos-main-training-25-ssim
+  paper: FTDyn (AIIM 2021)
+  setting: CHAOS, main training
+  condition: 25%
+  metric: ssim
+  target: 0.986
+  weights: Retrain or not found
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: null
+  note: definition to confirm from the paper
+  status: not run
+  observed: null
+- id: ftdyn-chaos-main-training-10-ssim
+  paper: FTDyn (AIIM 2021)
+  setting: CHAOS, main training
+  condition: 10%
+  metric: ssim
+  target: 0.961
+  weights: Retrain or not found
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: null
+  note: definition to confirm from the paper
+  status: not run
+  observed: null
+- id: ftdyn-chaos-main-training-6-25-ssim
+  paper: FTDyn (AIIM 2021)
+  setting: CHAOS, main training
+  condition: 6.25%
+  metric: ssim
+  target: 0.939
+  weights: 6.25% exists
+  tolerance:
+    abs: 0.005
+  ssim_definition: null
+  note: definition to confirm from the paper
+  status: not run
+  observed: null
+- id: ddos-unet-volunteer-data-10-ssim
+  paper: DDoS-UNet
+  setting: volunteer data
+  condition: 10%
+  metric: ssim
+  target: 0.98
+  weights: Retrain; needs volunteer data
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: null
+  note: definition to confirm from the paper
+  status: not run
+  observed: null
+- id: ddos-unet-volunteer-data-6-25-ssim
+  paper: DDoS-UNet
+  setting: volunteer data
+  condition: 6.25%
+  metric: ssim
+  target: 0.967
+  weights: Retrain; needs volunteer data
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: null
+  note: definition to confirm from the paper
+  status: not run
+  observed: null
+- id: ddos-unet-volunteer-data-4-ssim
+  paper: DDoS-UNet
+  setting: volunteer data
+  condition: 4%
+  metric: ssim
+  target: 0.951
+  weights: Retrain; needs volunteer data
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: null
+  note: definition to confirm from the paper
+  status: not run
+  observed: null
+- id: beyond-nyquist-ixi-t1-factor-2-to-4-unet-factor-2-ssim
+  paper: Beyond Nyquist (J Imaging 2024)
+  setting: IXI T1, factor 2 to 4, UNet
+  condition: factor 2
+  metric: ssim
+  target: 0.97
+  weights: Partly, gated
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: null
+  note: paper gives a range 0.97 to 0.90; the factor 4 end is the 0.90 row
+  status: not run
+  observed: null
+- id: beyond-nyquist-ixi-t1-factor-2-to-4-unet-factor-4-ssim
+  paper: Beyond Nyquist (J Imaging 2024)
+  setting: IXI T1, factor 2 to 4, UNet
+  condition: factor 4
+  metric: ssim
+  target: 0.9
+  weights: Partly, gated
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: null
+  note: paper gives a range 0.97 to 0.90
+  status: not run
+  observed: null
+- id: shuffleunet-x2-per-axis-ssim
+  paper: ShuffleUNet (EUSIPCO 2021)
+  setting: x2 per axis
+  condition: ''
+  metric: ssim
+  target: 0.913
+  weights: Retrain
+  tolerance:
+    rule: one reported standard deviation
+    sd: null
+  ssim_definition: null
+  note: definition to confirm from the paper
+  status: not run
+  observed: null

@@ -1,0 +1,15 @@
+.git
+.venv
+.cache
+**/__pycache__
+*.pyc
+*.sif
+.pytest_cache
+.ruff_cache
+runs
+outputs
+lightning_logs
+*.ckpt
+dist
+docs/_build
+# the release script puts weights/ in the context for the `full` target only

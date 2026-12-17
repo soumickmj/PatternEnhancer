@@ -1,0 +1,22 @@
+# Multi-coil Cartesian MRI, noise-aware: ReconResNet on the coil-combined (SENSE-adjoint) image of fastMRI-style
+# equispaced + centre lines. New coil maps for every sample; the truth is a magnitude slice (set with --data.train.root=...).
+recipe:
+  status: tested
+  setting: {modality: mri, task: recon, dim: 2d, sampling: cartesian, pattern: equispaced, domain: image, dtype: real,
+            coils: multi, params: {accel: 4, coils: 8}}
+  notes: >-
+    Simulated coil maps and noise; no real multi-coil data yet. The truth is a magnitude image, so the phase is not modelled.
+model:
+  arch: reconresnet
+  physics: {type: multicoil, img_size: [256, 256]}
+  coils: {coils: 8, radius: 1.5}
+  pattern: {type: equispaced, accel: 4, centre: 0.08}
+  noise: {type: gaussian, snr_db: 25}
+  loss: l1
+  lr: 1.0e-4
+  scheduler: {type: StepLR, step_size: 50, gamma: 0.1}
+data:
+  train: {type: slices, root: DATA/MRI/train, crop: 256, mid_per: 0.5}
+  val: {type: slices, root: DATA/MRI/val, crop: 256, mid_per: 0.5}
+  batch_size: 4
+trainer: {max_epochs: 100, precision: 16-mixed, accelerator: auto, devices: 1}

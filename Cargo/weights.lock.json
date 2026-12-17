@@ -1,0 +1,897 @@
+{
+  "weights": [
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_DS6MRA_Radial30",
+      "revision": "0e6a5ed94c4a87d7bb0cca6bd6a9a1e8f9e7acc9",
+      "sha256": "361693dafadbac8e53b11856bc80319d636c6c7cb4a78952c70317efb99c9de4",
+      "config_sha256": "945ed4c1d8707d2d83f5e0e0d88402f7863470a456212aca4b9d2bd3abfc7cb2",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-radial30-ds6mra",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "radial",
+          "pattern": "golden-angle",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain vessels",
+            "spokes": 30,
+            "mask_file": "MRA-RadialGA30sp"
+          }
+        },
+        "data": "7T MRA-ToF dataset used in the DS6 paper",
+        "split": "whole volumes",
+        "licence": "Apache-2.0",
+        "sha256": "361693dafadbac8e53b11856bc80319d636c6c7cb4a78952c70317efb99c9de4",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_DS6MRA_Radial30/tree/0e6a5ed94c4a87d7bb0cca6bd6a9a1e8f9e7acc9",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1Guys_s60to90_Radial30",
+      "revision": "a1ee02bfc747c02d0738c535d0fd83a94d5159ba",
+      "sha256": "084888fdd68f7632a0a79597017f01c2a13ec7f7483ad201e565dcbcbd3937b1",
+      "config_sha256": "57d32af062b85bc0b0412fb13441e360e9cfc2d5d13898b0a087267131000d4a",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-radial30-ixit1guys-s60to90",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "radial",
+          "pattern": "golden-angle",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "spokes": 30,
+            "mask_file": "Radial30spGA"
+          }
+        },
+        "data": "IXI T1, Guy's Hospital (1.5T)",
+        "split": "slices 60 to 90",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "084888fdd68f7632a0a79597017f01c2a13ec7f7483ad201e565dcbcbd3937b1",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1Guys_s60to90_Radial30/tree/a1ee02bfc747c02d0738c535d0fd83a94d5159ba",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HH_s60to90_Radial30",
+      "revision": "7750bdcea3c67eb959270e9fa91a0af539b408e8",
+      "sha256": "568403e64402d8d1e29ce828ed1eb41acac5d3a5420c67fe46ba4b7c099ee581",
+      "config_sha256": "57d32af062b85bc0b0412fb13441e360e9cfc2d5d13898b0a087267131000d4a",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-radial30-ixit1hh-s60to90",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "radial",
+          "pattern": "golden-angle",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "spokes": 30,
+            "mask_file": "Radial30spGA"
+          }
+        },
+        "data": "IXI T1, Hammersmith Hospital (3T)",
+        "split": "slices 60 to 90",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "568403e64402d8d1e29ce828ed1eb41acac5d3a5420c67fe46ba4b7c099ee581",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HH_s60to90_Radial30/tree/7750bdcea3c67eb959270e9fa91a0af539b408e8",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HHGuys_BET_Radial30",
+      "revision": "1e5b80e8b0b8bf497ad14db1c1d1e69cf129b832",
+      "sha256": "bb7b30d5e53df1631210981787d8e2139f9d79b0546a5e78e1451214bc6362ce",
+      "config_sha256": "57d32af062b85bc0b0412fb13441e360e9cfc2d5d13898b0a087267131000d4a",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-radial30-ixit1hhguys-bet",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "radial",
+          "pattern": "golden-angle",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "spokes": 30,
+            "mask_file": "Radial30spGA"
+          }
+        },
+        "data": "IXI T1, Hammersmith (3T) and Guy's (1.5T), brain-extracted",
+        "split": "whole volumes",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "bb7b30d5e53df1631210981787d8e2139f9d79b0546a5e78e1451214bc6362ce",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HHGuys_BET_Radial30/tree/1e5b80e8b0b8bf497ad14db1c1d1e69cf129b832",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1Guys_s60to90_Radial60",
+      "revision": "d400d02083e41b35f74ca5babaa922b56ea735aa",
+      "sha256": "1116b123b8efae703a62a13a6747e55ebb1ec3580b99ec10137c32949ce22ddc",
+      "config_sha256": "f113b668331144db690d09777134475ad27115edd9cf91c15e84745126774583",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-radial60-ixit1guys-s60to90",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "radial",
+          "pattern": "golden-angle",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "spokes": 60,
+            "mask_file": "Radial60spGA"
+          }
+        },
+        "data": "IXI T1, Guy's Hospital (1.5T)",
+        "split": "slices 60 to 90",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "1116b123b8efae703a62a13a6747e55ebb1ec3580b99ec10137c32949ce22ddc",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1Guys_s60to90_Radial60/tree/d400d02083e41b35f74ca5babaa922b56ea735aa",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HH_Radial60",
+      "revision": "da4eebd50a8c9edb8dacf439b32b72a2fbc22ce8",
+      "sha256": "71b468f24de044a2db6b73788c0ac0c5ff7327796ed515fa5a03a2a31920fb46",
+      "config_sha256": "f113b668331144db690d09777134475ad27115edd9cf91c15e84745126774583",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-radial60-ixit1hh",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "radial",
+          "pattern": "golden-angle",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "spokes": 60,
+            "mask_file": "Radial60spGA"
+          }
+        },
+        "data": "IXI T1, Hammersmith Hospital (3T)",
+        "split": "whole volumes",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "71b468f24de044a2db6b73788c0ac0c5ff7327796ed515fa5a03a2a31920fb46",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HH_Radial60/tree/da4eebd50a8c9edb8dacf439b32b72a2fbc22ce8",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HH_s60to90_Radial60",
+      "revision": "b809848ee058fd776eefeb2a3d6cc5f110c44c6e",
+      "sha256": "3398865189875de01965d398e1140fb9e7829e97a0948ba3b713c95a9255b14f",
+      "config_sha256": "f113b668331144db690d09777134475ad27115edd9cf91c15e84745126774583",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-radial60-ixit1hh-s60to90",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "radial",
+          "pattern": "golden-angle",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "spokes": 60,
+            "mask_file": "Radial60spGA"
+          }
+        },
+        "data": "IXI T1, Hammersmith Hospital (3T)",
+        "split": "slices 60 to 90",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "3398865189875de01965d398e1140fb9e7829e97a0948ba3b713c95a9255b14f",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HH_s60to90_Radial60/tree/b809848ee058fd776eefeb2a3d6cc5f110c44c6e",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_DS6MRA_Uniform10",
+      "revision": "0ca9162585215b4d514825474c1a04b4d6f44c73",
+      "sha256": "9ed77bcebb32a3a6dc19e1fd79464da2c064db05420fe9901b6aca78613e17d7",
+      "config_sha256": "6abaa8ae8f8d73675fc117e9223fb2816e4fb5c253d4dcea86675e24303cab39",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-uniform10-ds6mra",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "uniform",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain vessels",
+            "fraction": 0.1,
+            "mask_file": "MRA-Uniform10"
+          }
+        },
+        "data": "7T MRA-ToF dataset used in the DS6 paper",
+        "split": "whole volumes",
+        "licence": "Apache-2.0",
+        "sha256": "9ed77bcebb32a3a6dc19e1fd79464da2c064db05420fe9901b6aca78613e17d7",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_DS6MRA_Uniform10/tree/0ca9162585215b4d514825474c1a04b4d6f44c73",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HHGuys_BET_Uniform1D4s",
+      "revision": "a748f3db2b18696895f93d40f005d462a95f8984",
+      "sha256": "db5dbfcb82b3d9c055909b8d1ec98258eb3a0e0a52340b5efc1b134f135aed9b",
+      "config_sha256": "f7e2847720710a5ca62fe1d9c1d7de179bee43b3d23bb651b1b89674ef6bce7d",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-uniform1d4s-ixit1hhguys-bet",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "uniform",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "step": 4,
+            "mask_file": "1DUniform4step28per"
+          }
+        },
+        "data": "IXI T1, Hammersmith (3T) and Guy's (1.5T), brain-extracted",
+        "split": "whole volumes",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "db5dbfcb82b3d9c055909b8d1ec98258eb3a0e0a52340b5efc1b134f135aed9b",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HHGuys_BET_Uniform1D4s/tree/a748f3db2b18696895f93d40f005d462a95f8984",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1Guys_s60to90_Varden1D05",
+      "revision": "1e5e91d19215a7723512cd727845646cce1d4c65",
+      "sha256": "cf1617545a923439a01a8cd9f0e924acdb6e877790e38ebdc7ddf04f4e56c2e2",
+      "config_sha256": "bee65234bc705911d4b4153adfff97cd89df7b2564882fd06bfb4265be5215ea",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden1d05-ixit1guys-s60to90",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden1d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.05,
+            "mask_file": "1DVarden05"
+          }
+        },
+        "data": "IXI T1, Guy's Hospital (1.5T)",
+        "split": "slices 60 to 90",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "cf1617545a923439a01a8cd9f0e924acdb6e877790e38ebdc7ddf04f4e56c2e2",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1Guys_s60to90_Varden1D05/tree/1e5e91d19215a7723512cd727845646cce1d4c65",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HH_s60to90_Varden1D05",
+      "revision": "e716b8e7d0ef5fe6b853627886f6e8af19d9a3b3",
+      "sha256": "078d60bb634d801572508c4e471a4e098b6ce4788849530eb790e8b4f8d5cb6f",
+      "config_sha256": "bee65234bc705911d4b4153adfff97cd89df7b2564882fd06bfb4265be5215ea",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden1d05-ixit1hh-s60to90",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden1d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.05,
+            "mask_file": "1DVarden05"
+          }
+        },
+        "data": "IXI T1, Hammersmith Hospital (3T)",
+        "split": "slices 60 to 90",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "078d60bb634d801572508c4e471a4e098b6ce4788849530eb790e8b4f8d5cb6f",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HH_s60to90_Varden1D05/tree/e716b8e7d0ef5fe6b853627886f6e8af19d9a3b3",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_DS6MRA_Varden1D10",
+      "revision": "9ccca85946528572d366754f67a0f0e49f7cd53a",
+      "sha256": "8c5926aa2bd37da4a7eac38b251b064cc2620497a69f8223a1e8ed21ed84b3ed",
+      "config_sha256": "934f80749ed6ddf601ac8e3820f0e3ec8979e0bda63a25255d4cb5d4f8c2b154",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden1d10-ds6mra",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden1d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain vessels",
+            "fraction": 0.1,
+            "mask_file": "MRA-Varden1D10"
+          }
+        },
+        "data": "7T MRA-ToF dataset used in the DS6 paper",
+        "split": "whole volumes",
+        "licence": "Apache-2.0",
+        "sha256": "8c5926aa2bd37da4a7eac38b251b064cc2620497a69f8223a1e8ed21ed84b3ed",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_DS6MRA_Varden1D10/tree/9ccca85946528572d366754f67a0f0e49f7cd53a",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1Guys_s60to90_Varden1D10",
+      "revision": "bce978dfdbdb5d1aa7ccbed290ba186a5730957b",
+      "sha256": "cd8c93c77dea9936f2e549ab19cc600a436e158d33727dd69d6d83f7a252c773",
+      "config_sha256": "859fbfd8b0a875803682ce3b800e89ac2667f6668541be1c8753549d4d92b1e6",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden1d10-ixit1guys-s60to90",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden1d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.1,
+            "mask_file": "1DVarden10"
+          }
+        },
+        "data": "IXI T1, Guy's Hospital (1.5T)",
+        "split": "slices 60 to 90",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "cd8c93c77dea9936f2e549ab19cc600a436e158d33727dd69d6d83f7a252c773",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1Guys_s60to90_Varden1D10/tree/bce978dfdbdb5d1aa7ccbed290ba186a5730957b",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HH_s60to90_Varden1D10",
+      "revision": "5ee63a7d20a16ef3be2839de5ee9727806a1cf03",
+      "sha256": "d8408ca3e7b1884a3f7b7856b4f43f5b8b8ea8af3b14bc6f18ebb54ae2b217cb",
+      "config_sha256": "859fbfd8b0a875803682ce3b800e89ac2667f6668541be1c8753549d4d92b1e6",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden1d10-ixit1hh-s60to90",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden1d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.1,
+            "mask_file": "1DVarden10"
+          }
+        },
+        "data": "IXI T1, Hammersmith Hospital (3T)",
+        "split": "slices 60 to 90",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "d8408ca3e7b1884a3f7b7856b4f43f5b8b8ea8af3b14bc6f18ebb54ae2b217cb",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HH_s60to90_Varden1D10/tree/5ee63a7d20a16ef3be2839de5ee9727806a1cf03",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HHGuys_BET_Varden1D10",
+      "revision": "444261a5c0ffdbadd0681cd02d2b351f3fbaecfa",
+      "sha256": "4036de5bec87e1ce55fd5127878138c5ec4ab2da3ac0655e3a8075917e252970",
+      "config_sha256": "859fbfd8b0a875803682ce3b800e89ac2667f6668541be1c8753549d4d92b1e6",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden1d10-ixit1hhguys-bet",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden1d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.1,
+            "mask_file": "1DVarden10"
+          }
+        },
+        "data": "IXI T1, Hammersmith (3T) and Guy's (1.5T), brain-extracted",
+        "split": "whole volumes",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "4036de5bec87e1ce55fd5127878138c5ec4ab2da3ac0655e3a8075917e252970",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HHGuys_BET_Varden1D10/tree/444261a5c0ffdbadd0681cd02d2b351f3fbaecfa",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1Guys_s60to90_Varden1D15",
+      "revision": "12da0cdda10b4b76ca94bd1b87f0fc0f97ef8665",
+      "sha256": "99f2309acc3e9efabcf762e11a9538bc11d9062f15123d8bdb673449044d6579",
+      "config_sha256": "5c9d3aed1c74c2e2e469d765d483496032e676eef1ee572586d15c98b9936f4f",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden1d15-ixit1guys-s60to90",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden1d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.15,
+            "mask_file": "1DVarden15"
+          }
+        },
+        "data": "IXI T1, Guy's Hospital (1.5T)",
+        "split": "slices 60 to 90",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "99f2309acc3e9efabcf762e11a9538bc11d9062f15123d8bdb673449044d6579",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1Guys_s60to90_Varden1D15/tree/12da0cdda10b4b76ca94bd1b87f0fc0f97ef8665",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HH_Varden1D15",
+      "revision": "16a9897596caf5846ac3172f9318f6dfb4dc1651",
+      "sha256": "917a019cad0026d20ef866b34dc0d65ac2455b4d677940be85ef0f0442f42345",
+      "config_sha256": "5c9d3aed1c74c2e2e469d765d483496032e676eef1ee572586d15c98b9936f4f",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden1d15-ixit1hh",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden1d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.15,
+            "mask_file": "1DVarden15"
+          }
+        },
+        "data": "IXI T1, Hammersmith Hospital (3T)",
+        "split": "whole volumes",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "917a019cad0026d20ef866b34dc0d65ac2455b4d677940be85ef0f0442f42345",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HH_Varden1D15/tree/16a9897596caf5846ac3172f9318f6dfb4dc1651",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HH_s60to90_Varden1D15",
+      "revision": "61a9fb9074b89847abdef264630ce6b2d1a059cc",
+      "sha256": "caec602e49636645665046e5982b694cc816204909d9b0c8c3e0a2f9e91895ba",
+      "config_sha256": "5c9d3aed1c74c2e2e469d765d483496032e676eef1ee572586d15c98b9936f4f",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden1d15-ixit1hh-s60to90",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden1d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.15,
+            "mask_file": "1DVarden15"
+          }
+        },
+        "data": "IXI T1, Hammersmith Hospital (3T)",
+        "split": "slices 60 to 90",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "caec602e49636645665046e5982b694cc816204909d9b0c8c3e0a2f9e91895ba",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HH_s60to90_Varden1D15/tree/61a9fb9074b89847abdef264630ce6b2d1a059cc",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1Guys_s60to90_Varden1D30",
+      "revision": "655c6f8c1ad70d8efad54a401d7f0a10762d5a92",
+      "sha256": "210b6c2e13a9ad3f4b595f4a50e99fdc12593672751381d532f9a62c9c269599",
+      "config_sha256": "4df9ce93f2c76f06cc5b07866f6d5885ab98eae16440ec0cbb13c45a38e6efb2",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden1d30-ixit1guys-s60to90",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden1d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.3,
+            "mask_file": "1DVarden30"
+          }
+        },
+        "data": "IXI T1, Guy's Hospital (1.5T)",
+        "split": "slices 60 to 90",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "210b6c2e13a9ad3f4b595f4a50e99fdc12593672751381d532f9a62c9c269599",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1Guys_s60to90_Varden1D30/tree/655c6f8c1ad70d8efad54a401d7f0a10762d5a92",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HH_Varden1D30",
+      "revision": "f551de2e1373e92475ba102c674522b35d7c4d1c",
+      "sha256": "40fc4d2524742521e6d0eaeb4eb079ac5206f0a96c59993ed454b062e7d6ae33",
+      "config_sha256": "4df9ce93f2c76f06cc5b07866f6d5885ab98eae16440ec0cbb13c45a38e6efb2",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden1d30-ixit1hh",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden1d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.3,
+            "mask_file": "1DVarden30"
+          }
+        },
+        "data": "IXI T1, Hammersmith Hospital (3T)",
+        "split": "whole volumes",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "40fc4d2524742521e6d0eaeb4eb079ac5206f0a96c59993ed454b062e7d6ae33",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HH_Varden1D30/tree/f551de2e1373e92475ba102c674522b35d7c4d1c",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HH_s60to90_Varden1D30",
+      "revision": "686b414e4d4eb4241e38e8a534476db69882a593",
+      "sha256": "6d69891b198101a5b9b2842e03c189ced5bb45caabef6daa55bb2cd869f87429",
+      "config_sha256": "4df9ce93f2c76f06cc5b07866f6d5885ab98eae16440ec0cbb13c45a38e6efb2",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden1d30-ixit1hh-s60to90",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden1d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.3,
+            "mask_file": "1DVarden30"
+          }
+        },
+        "data": "IXI T1, Hammersmith Hospital (3T)",
+        "split": "slices 60 to 90",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "6d69891b198101a5b9b2842e03c189ced5bb45caabef6daa55bb2cd869f87429",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HH_s60to90_Varden1D30/tree/686b414e4d4eb4241e38e8a534476db69882a593",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HHGuys_BET_Varden1D30",
+      "revision": "43e110ce27f0646bb08c0de228adb8bd1d5df55d",
+      "sha256": "76141b954528c6362fd745992b965cb74198b071ca30ff493d80d57c80008a2c",
+      "config_sha256": "4df9ce93f2c76f06cc5b07866f6d5885ab98eae16440ec0cbb13c45a38e6efb2",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden1d30-ixit1hhguys-bet",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden1d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.3,
+            "mask_file": "1DVarden30"
+          }
+        },
+        "data": "IXI T1, Hammersmith (3T) and Guy's (1.5T), brain-extracted",
+        "split": "whole volumes",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "76141b954528c6362fd745992b965cb74198b071ca30ff493d80d57c80008a2c",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HHGuys_BET_Varden1D30/tree/43e110ce27f0646bb08c0de228adb8bd1d5df55d",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_DS6MRA_Varden2D05",
+      "revision": "3ca87a193ab3299c2fb20214e41f9ec9c46dff5f",
+      "sha256": "75d1675aa8f93b2b8817d326a324084365d4469f8ee19b609da0aeedf6fc0260",
+      "config_sha256": "baabde3281a35b9ee27edcca0dcadd236ddb2c274e6a787dd894c007a21723d4",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden2d05-ds6mra",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden2d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain vessels",
+            "fraction": 0.05,
+            "mask_file": "MRA-Varden2D05"
+          }
+        },
+        "data": "7T MRA-ToF dataset used in the DS6 paper",
+        "split": "whole volumes",
+        "licence": "Apache-2.0",
+        "sha256": "75d1675aa8f93b2b8817d326a324084365d4469f8ee19b609da0aeedf6fc0260",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_DS6MRA_Varden2D05/tree/3ca87a193ab3299c2fb20214e41f9ec9c46dff5f",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HHGuys_BET_Varden2D05",
+      "revision": "d38be28ce360be057fbe80d3199c7a9456da7468",
+      "sha256": "0a3151dfdfb545bb118ade6ca8988c6d523dc5262cd9d6d524c3c8f7f6a5cd7b",
+      "config_sha256": "2aad01a2d4d58111bf6f44bfdaee9e8dd0ad107a43380c0430b2ac9c216a882a",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden2d05-ixit1hhguys-bet",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden2d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.05,
+            "mask_file": "2DVarden05"
+          }
+        },
+        "data": "IXI T1, Hammersmith (3T) and Guy's (1.5T), brain-extracted",
+        "split": "whole volumes",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "0a3151dfdfb545bb118ade6ca8988c6d523dc5262cd9d6d524c3c8f7f6a5cd7b",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HHGuys_BET_Varden2D05/tree/d38be28ce360be057fbe80d3199c7a9456da7468",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_DS6MRA_Varden2D10",
+      "revision": "e659befc800aac3d8317e5edc7fbcae545f53b2c",
+      "sha256": "6491e8dcce311fb123840f3434a4cef233003a901c832fa92b600f201ccfdaa8",
+      "config_sha256": "7db33dddfd6c8399d7903b735898c4696c501e6305db3e34f3d95922f1da3f32",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden2d10-ds6mra",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden2d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain vessels",
+            "fraction": 0.1,
+            "mask_file": "MRA-Varden2D10"
+          }
+        },
+        "data": "7T MRA-ToF dataset used in the DS6 paper",
+        "split": "whole volumes",
+        "licence": "Apache-2.0",
+        "sha256": "6491e8dcce311fb123840f3434a4cef233003a901c832fa92b600f201ccfdaa8",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_DS6MRA_Varden2D10/tree/e659befc800aac3d8317e5edc7fbcae545f53b2c",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/NCC1701_ReconResNet2D_IXIT1HHGuys_BET_Varden2D10",
+      "revision": "9464718fa37443440c3a137c61008462a5c4201b",
+      "sha256": "cb39f92f011eac840681a805afec86bcbf57c9faa732b52c09205e6ebbc1b355",
+      "config_sha256": "a9255542fb94b49595c484005005a000bfb857099c61326c574353a643642c13",
+      "card": {
+        "id": "reconresnet/mri-recon-2d-varden2d10-ixit1hhguys-bet",
+        "arch": "reconresnet",
+        "setting": {
+          "modality": "mri",
+          "task": "recon",
+          "dim": "2d",
+          "sampling": "cartesian",
+          "pattern": "varden2d",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "anatomy": "brain",
+            "fraction": 0.1,
+            "mask_file": "2DVarden10"
+          }
+        },
+        "data": "IXI T1, Hammersmith (3T) and Guy's (1.5T), brain-extracted",
+        "split": "whole volumes",
+        "licence": "CC-BY-SA-4.0",
+        "sha256": "cb39f92f011eac840681a805afec86bcbf57c9faa732b52c09205e6ebbc1b355",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/NCC1701_ReconResNet2D_IXIT1HHGuys_BET_Varden2D10/tree/9464718fa37443440c3a137c61008462a5c4201b",
+        "notes": "The mask is inferred from the repository name. No metric was published with the weight."
+      }
+    },
+    {
+      "repo": "soumickmj/FTSRDyn_UNet3D_CHAOS_MT_Centre6p25MaskWoPad",
+      "revision": "49523cecb760caa4387d725eea319cc3baca8fed",
+      "sha256": "5464ef48760dce1ea6de6a5de7f4ff66c7558beb3e05b5a2f6ab2bac5207a513",
+      "config_sha256": "7faf51fb8af1f7a15ab19796b265a61ee20b584a48679c43b2bc3f25a6e024b9",
+      "card": {
+        "id": "unet3d/mri-sr-3d-centre6p25-chaos",
+        "arch": "unet3d",
+        "setting": {
+          "modality": "mri",
+          "task": "sr",
+          "dim": "3d",
+          "sampling": "image",
+          "pattern": "kspace-truncation",
+          "domain": "image",
+          "dtype": "real",
+          "coils": "single",
+          "params": {
+            "fraction": 0.0625,
+            "anatomy": "abdomen"
+          }
+        },
+        "data": "CHAOS T1 dual (in and opposed phase)",
+        "split": "main training, before subject-specific fine-tuning",
+        "licence": "CC-BY-NC-SA-4.0",
+        "sha256": "5464ef48760dce1ea6de6a5de7f4ff66c7558beb3e05b5a2f6ab2bac5207a513",
+        "method": "scratch",
+        "source": "https://huggingface.co/soumickmj/FTSRDyn_UNet3D_CHAOS_MT_Centre6p25MaskWoPad/tree/49523cecb760caa4387d725eea319cc3baca8fed",
+        "notes": "Input: low-resolution volume interpolated trilinearly to the target grid, 3D patches of 24^3."
+      }
+    }
+  ],
+  "third_party": [
+    {
+      "path": "third-party/hub/models--deepinv--drunet/snapshots/7e079a6800958ae777b48e41fc1202a2ee21ecbe/drunet_deepinv_gray_finetune_26k.pth",
+      "source": "hf://deepinv/drunet@7e079a6800958ae777b48e41fc1202a2ee21ecbe/drunet_deepinv_gray_finetune_26k.pth",
+      "sha256": "4e6aacd09e41ae50551efc61da3c7e07844ca8d3795e4cf3bc031d797fc81d08",
+      "licence": "BSD-3-Clause",
+      "used_by": "drunet-pnp, diffusion-diffpir"
+    },
+    {
+      "path": "third-party/hub/models--deepinv--ram/snapshots/9e40ae5e11670b0a0ae92024687daac2dfd4c0d5/ram.pth.tar",
+      "source": "hf://deepinv/ram@9e40ae5e11670b0a0ae92024687daac2dfd4c0d5/ram.pth.tar",
+      "sha256": "d424d471244773138b61b228c034f0796d2df961c524146faa6abbe30dcbb444",
+      "licence": "BSD-3-Clause",
+      "used_by": "ram"
+    },
+    {
+      "path": "third-party/torch/hub/checkpoints/resnext101_32x8d-110c445d.pth",
+      "source": "https://download.pytorch.org/models/resnext101_32x8d-110c445d.pth",
+      "sha256": "110c445dd97f9f44b568bef777a0504979acbc9eff3fbd4534af59a1f5517d20",
+      "licence": "BSD-3-Clause (torchvision, trained on ImageNet)",
+      "used_by": "perceptual loss resnext1012D"
+    },
+    {
+      "path": "third-party/torch/hub/checkpoints/densenet161-8d451a50.pth",
+      "source": "https://download.pytorch.org/models/densenet161-8d451a50.pth",
+      "sha256": "8d451a50bad6b9a83f477126c443716882a17af26e94d338154b058fb2dfd359",
+      "licence": "BSD-3-Clause (torchvision, trained on ImageNet)",
+      "used_by": "perceptual loss densenet161"
+    }
+  ]
+}
